@@ -1,0 +1,42 @@
+name: Catalog validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 14 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Oreo catalog
+    if: github.repository == 'cafecitosoftware/oreo-flavors'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run catalog tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check catalog formatting
+        run: python3 scripts/sort_catalog.py --check
+      - name: Validate flavors.md
+        run: python3 scripts/validate_catalog.py
+
+  source-links:
+    name: Audit external source links
+    if: github.repository == 'cafecitosoftware/oreo-flavors' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit source URLs (advisory)
+        run: python3 scripts/validate_catalog.py --audit-links
