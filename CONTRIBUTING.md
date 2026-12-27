@@ -38,7 +38,7 @@ Include the product name, market/country, release year if known, and a brief exp
    - [ ] Flavor Name — Country/Region — Year
    ```
 
-   Omit country for U.S. releases and omit the year if unknown. Add a supporting source link to the relevant section.
+   Omit country for U.S. releases and omit the year if unknown. Add a supporting source link to the relevant section, or use an indented continuation below the entry (e.g. `  Source: [Product page](https://example.com/oreo)`).
 4. Keep all master-list boxes unchecked. Do not change `tasting-notes.md` for personal ratings, or submit checked boxes from your fork.
 5. Open a PR targeting `cafecitosoftware/oreo-flavors:main`; complete the pull request template and link any related issue with `Closes #123` (replace 123 with the actual issue number).
 6. Respond to maintainer feedback. Keep changes focused; one flavor or one correction per PR is preferred when practical.
@@ -63,8 +63,19 @@ Run the same checks locally from the repository root using Python 3.10 or later 
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 scripts/sort_catalog.py --check
 python3 scripts/validate_catalog.py
 ```
+
+If the formatting check fails, run:
+
+```bash
+python3 scripts/sort_catalog.py
+```
+
+Commit the resulting changes to your contribution branch. This sorts the three alphabetical categories by case-insensitive flavor name, moves indented source notes with their entries, and preserves checked boxes in personal forks. It also moves legacy inline `· [source](URL)` links onto indented continuation lines so release-year metadata stays clean.
+
+Maintainers can also open **Actions → Sort checklist → Run workflow**, select `main` as the workflow version, and enter a repository-owned branch such as `catalog/add-frosted-sprinkle`. The workflow formats and validates the checklist using the trusted main-branch scripts, then commits only `flavors.md` to that branch if needed. It cannot target main or contributor forks. GitHub may require approval before validation runs after a bot-generated commit; review the PR checks before merging.
 
 A weekly and manually triggered source-link audit reports inaccessible external URLs as warnings, rather than blocking contributions because of temporary outages. A maintainer still checks whether a source supports the specific flavor claim. Private tasting checkboxes on personal forks are not subject to the upstream workflow.
 
