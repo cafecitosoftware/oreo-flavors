@@ -61,8 +61,9 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
-- [ ] Frosted Sprinkle — 2026 · [source](https://www.walmart.com/ip/20798009037)
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
