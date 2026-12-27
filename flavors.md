@@ -86,6 +86,7 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] BTS (Brown Sugar Pancake) — 2026
 - [ ] Coca-Cola — 2024
 - [ ] DQ Blizzard
+- [ ] Dunkin' Donuts Mocha — 2017 · [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
 - [ ] Selena Gomez (Horchata-inspired) — 2025
