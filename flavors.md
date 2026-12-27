@@ -144,6 +144,8 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] DQ Blizzard
 - [ ] Dunkin' Donuts Mocha — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
+- [ ] Good Humor Strawberry Shortcake — 2018
+  Source: [source](https://www.taquitos.net/cookies/Oreo-Good-Humor-Strawberry-Shortcake)
 - [ ] Peeps — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
