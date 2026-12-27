@@ -60,6 +60,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cookies & Creme
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
+- [ ] Fruity Crisps — 2016 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Dirt Cake — 2024
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
