@@ -55,6 +55,19 @@ git switch -c add-oreo-flavor upstream/main
 
 After editing and committing your changes, push your branch to your fork and open a pull request.
 
+## Automated validation
+
+The Catalog validation GitHub Actions workflow runs for pull requests targeting upstream main and pushes to main. It checks unchecked task-list syntax, duplicate flavor/region pairs (ignoring case and release year), metadata formatting, category sources, repository-local links, URL syntax, and alphabetical order in the seasonal, collaboration, and international categories. Classic and variation categories retain their curated order.
+
+Run the same checks locally from the repository root using Python 3.10 or later (no dependencies):
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_catalog.py
+```
+
+A weekly and manually triggered source-link audit reports inaccessible external URLs as warnings, rather than blocking contributions because of temporary outages. A maintainer still checks whether a source supports the specific flavor claim. Private tasting checkboxes on personal forks are not subject to the upstream workflow.
+
 ## Maintainer review
 
 Maintainers should check that:
