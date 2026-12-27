@@ -111,6 +111,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Maple Creme — 2019
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Marshmallow Crispy — 2014
+- [ ] Marshmallow Moon — 2019
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2019/06/20/marshmallow-moon-oreo-cookies-review/)
 - [ ] Mississippi Mud Pie — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Mystery (Fruity Pebbles) — 2017
