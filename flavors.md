@@ -61,6 +61,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
@@ -77,8 +79,9 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
 - [ ] Strawberries & Creme — 2013
+- [ ] Waffles & Syrup — 2017
+  Source: [source](https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/)
 - [ ] Watermelon — 2013
-- [ ] Waffles & Syrup — 2017 · [source](https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/)
 
 ## Collaborations
 
