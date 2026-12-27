@@ -78,6 +78,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Space Dunk — 2024
 - [ ] Strawberries & Creme — 2013
 - [ ] Watermelon — 2013
+- [ ] Waffles & Syrup — 2017 · [source](https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/)
 
 ## Collaborations
 
