@@ -39,6 +39,10 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Gluten Free Lemon
 - [ ] Gluten Free Mint
 - [ ] Zero Sugar
+- [ ] The Most Oreo Oreo — 2023
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
+- [ ] Thins Lemon
+  Source: [source](https://www.oreo.com/collections/all?collection=Fudge+Covered&collection=Thins&productType=Cookies)
 
 ## Seasonal & limited editions
 
@@ -79,6 +83,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
 - [ ] Strawberries & Creme — 2013
+- [ ] Strawberry Frosted Donut — 2021
+  Source: [source](https://www.perfumerflavorist.com/flavor/sweet-applications/news/21875245/oreo-to-release-limited-edition-strawberry-frosted-donut-flavor)
 - [ ] Waffles & Syrup — 2017
   Source: [source](https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/)
 - [ ] Watermelon — 2013
