@@ -50,6 +50,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Black & White — 2024
 - [ ] Blackout Cake — 2023
 - [ ] Blueberry Pie — 2016
+- [ ] Brookie-O — 2021 · [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Candy Corn — 2012
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
