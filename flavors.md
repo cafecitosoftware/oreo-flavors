@@ -48,6 +48,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Banana Pudding — 2026
 - [ ] Banana Split — 2013
 - [ ] Black & White — 2024
+- [ ] Chocolate Hazelnut (Golden wafers) — 2018 · [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
 - [ ] Blackout Cake — 2023
 - [ ] Blueberry Pie — 2016
 - [ ] Candy Corn — 2012
