@@ -117,6 +117,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
 - [ ] Peppermint / Candy Cane — 2012
+- [ ] Peppermint Bark — 2018
+  Source: [source](https://www.snackandbakery.com/articles/92269-oreo-peppermint-bark-cookies)
 - [ ] Piña Colada Thins — 2018
   Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Pumpkin Spice — 2014
