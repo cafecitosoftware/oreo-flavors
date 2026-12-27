@@ -162,6 +162,8 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 - [ ] Hot Chicken Wing — China — 2018
 - [ ] Strawberry Creme — Indonesia
   Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
+- [ ] Uji Matcha — Japan — 2016
+  Source: [source](https://soranews24.com/2016/03/28/we-try-the-new-full-sized-matcha-oreo-cookies-from-japan/)
 - [ ] Wasabi — China — 2018
 
 ---
