@@ -59,6 +59,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cookie Dough — 2014
 - [ ] Cookies & Creme
 - [ ] Cotton Candy — 2015
+- [ ] Chocolate Strawberry — 2016 · [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
 - [ ] Fruit Punch — 2014
