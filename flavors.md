@@ -48,13 +48,14 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Banana Pudding — 2026
 - [ ] Banana Split — 2013
 - [ ] Black & White — 2024
-- [ ] Chocolate Hazelnut (Golden wafers) — 2018 · [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
 - [ ] Blackout Cake — 2023
 - [ ] Blueberry Pie — 2016
 - [ ] Candy Corn — 2012
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
 - [ ] Chocolate Covered Pretzel — 2025
+- [ ] Chocolate Hazelnut (Golden wafers) — 2018
+  Source: [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
 - [ ] Churro
 - [ ] Cinnamon Bun
 - [ ] Cookie Dough — 2014
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
