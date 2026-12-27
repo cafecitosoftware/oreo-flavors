@@ -28,7 +28,6 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Double Stuf
 - [ ] Mega Stuf
 - [ ] The Most Stuf
-- [ ] The Most Oreo Oreo — 2023 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Mini Original
 - [ ] Thins Original
 - [ ] Thins Golden
@@ -40,6 +39,8 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Gluten Free Lemon
 - [ ] Gluten Free Mint
 - [ ] Zero Sugar
+- [ ] The Most Oreo Oreo — 2023
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 
 ## Seasonal & limited editions
 
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
