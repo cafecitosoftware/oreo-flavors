@@ -49,6 +49,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Extra Stuf
+  Source: [source](https://www.oreo.com/products/oreo-thins-extra-stuf-chocolate-sandwich-cookies?Size=1+Pack)
 
 ## Seasonal & limited editions
 
