@@ -91,6 +91,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Filled Cupcake — 2016
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Firework — 2017
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Frosted Sprinkle — 2026
