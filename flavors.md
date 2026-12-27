@@ -49,6 +49,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Coconut — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/14/review-coconut-oreo-thins/)
 
 ## Seasonal & limited editions
 
