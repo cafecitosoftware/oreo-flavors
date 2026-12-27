@@ -73,6 +73,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Red Velvet — 2015
 - [ ] Root Beer Float — 2014
 - [ ] S'mores — 2015
+- [ ] Salted Caramel Brownie — 2021 · [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Salted Caramel Shortbread (Golden wafers)
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
