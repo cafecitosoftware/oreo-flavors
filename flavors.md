@@ -27,7 +27,6 @@ Different cookie formats are included for collectors who want to count them sepa
 
 - [ ] Double Stuf
 - [ ] Mega Stuf
-- [ ] Loaded — 2025 · [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] The Most Stuf
 - [ ] Mini Original
 - [ ] Thins Original
@@ -40,6 +39,8 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Gluten Free Lemon
 - [ ] Gluten Free Mint
 - [ ] Zero Sugar
+- [ ] Loaded — 2025
+  Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 
 ## Seasonal & limited editions
 
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
