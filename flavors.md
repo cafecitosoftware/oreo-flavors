@@ -44,8 +44,9 @@ Different cookie formats are included for collectors who want to count them sepa
 
 U.S. releases, including discontinued flavors and returning favorites. Sources: [Glamour (2015 archive)](https://www.glamour.com/story/special-oreos-flavors-limited-edition), [History Oasis](https://www.historyoasis.com/post/discontinued-oreos), [Snack History](https://www.snackhistory.com/oreo-flavors/), [OREO limited editions](https://www.oreo.com/collections/limited-edition), [OREO varieties archive](https://en.wikipedia.org/wiki/List_of_Oreo_varieties), [Salted Caramel Shortbread product](https://www.oreo.com/products/salted-caramel-shortbread-creme-with-sugar-crystals-sandwich-cookies-family-size-2-pack), [2026 Twist, Lick, Vote release](https://www.oreo.com/twist-lick-vote-press-release).
 
+- [ ] Apple Cider Donut — 2021
+  Source: [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Apple Pie à la Mode — 2025
-- [ ] Apple Cider Donut — 2021 · [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Banana Pudding — 2026
 - [ ] Banana Split — 2013
 - [ ] Black & White — 2024
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014

@@ -1,0 +1,64 @@
+name: Sort checklist
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Repository-owned catalog/ branch to format (e.g. catalog/add-frosted-sprinkle)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sort-checklist-${{ inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  sort:
+    name: Format contribution branch
+    if: github.repository == 'cafecitosoftware/oreo-flavors' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TARGET_BRANCH: ${{ inputs.branch }}
+    steps:
+      - name: Validate target branch
+        shell: bash
+        run: |
+          if [[ ! "$TARGET_BRANCH" =~ ^catalog/[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "Only repository-owned catalog/ contribution branches are allowed."
+            exit 1
+          fi
+      - name: Check out trusted formatter
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Check out contribution
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/${{ inputs.branch }}
+          path: contribution
+          persist-credentials: true
+      - name: Format and validate catalog using trusted code
+        working-directory: trusted
+        run: |
+          python3 scripts/sort_catalog.py --path ../contribution/flavors.md
+          cp ../contribution/flavors.md flavors.md
+          python3 scripts/sort_catalog.py --check
+          python3 scripts/validate_catalog.py
+      - name: Commit only checklist changes
+        working-directory: contribution
+        run: |
+          if git diff --quiet -- flavors.md; then
+            echo "No checklist changes needed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- flavors.md
+          git commit -m "Sort Oreo catalog"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
