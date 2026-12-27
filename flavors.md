@@ -96,6 +96,7 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 Additional regional releases are welcome. Source: [Chicago Sun-Times (China launches)](https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi).
 
 - [ ] Hot Chicken Wing — China — 2018
+- [ ] Blueberry Ice Cream — Indonesia · [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
 - [ ] Wasabi — China — 2018
 
 ---
