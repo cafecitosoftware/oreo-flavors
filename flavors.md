@@ -61,6 +61,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
@@ -89,7 +91,8 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
 - [ ] Selena Gomez (Horchata-inspired) — 2025
-- [ ] Sour Patch Kids — 2024 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
+- [ ] Sour Patch Kids — 2024
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Swedish Fish — 2016
 
 ## International & regional flavors
