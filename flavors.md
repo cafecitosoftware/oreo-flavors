@@ -49,6 +49,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Salted Caramel — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/06/spotted-on-shelves-salted-caramel-and-coconut-oreo-thins/)
 
 ## Seasonal & limited editions
 
@@ -150,6 +152,8 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
+- [ ] Reese's Peanut Buttery Creme (Cookie Crumbs) — 2025
+  Source: [source](https://hershey.gcs-web.com/news-releases/news-release-details/reeses-and-oreor-brands-announce-iconic-collaboration-finally)
 - [ ] Selena Gomez (Horchata-inspired) — 2025
 - [ ] Sour Patch Kids — 2024
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
