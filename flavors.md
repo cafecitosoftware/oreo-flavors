@@ -107,6 +107,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
   Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Key Lime Pie — 2015
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
+- [ ] Lemon Twist Chocolate — 2015
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Limeade — 2014
 - [ ] Maple Creme — 2019
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
