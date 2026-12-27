@@ -49,6 +49,12 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Salted Caramel — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/06/spotted-on-shelves-salted-caramel-and-coconut-oreo-thins/)
+- [ ] Thins Coconut — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/14/review-coconut-oreo-thins/)
+- [ ] Thins Extra Stuf
+  Source: [source](https://www.oreo.com/products/oreo-thins-extra-stuf-chocolate-sandwich-cookies?Size=1+Pack)
 
 ## Seasonal & limited editions
 
@@ -146,10 +152,14 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] DQ Blizzard
 - [ ] Dunkin' Donuts Mocha — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
+- [ ] Marvel Stuf of Doom (Toasted Marshmallow) — 2026
+  Source: [source](https://www.prnewswire.com/news-releases/introducing-the-marvel-oreo-stuf-of-doom-cookies-the-culmination-of-marvel-and-the-oreo-brands-iconic-collaboration-302692099.html)
 - [ ] Peeps — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
+- [ ] Reese's Peanut Buttery Creme (Cookie Crumbs) — 2025
+  Source: [source](https://hershey.gcs-web.com/news-releases/news-release-details/reeses-and-oreor-brands-announce-iconic-collaboration-finally)
 - [ ] Selena Gomez (Horchata-inspired) — 2025
 - [ ] Sour Patch Kids — 2024
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
@@ -161,9 +171,17 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 
 - [ ] Blueberry Ice Cream — Indonesia
   Source: [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
+- [ ] Cadbury Chocolate Coated Original — Australia
+  Source: [source](https://www.oreo.com.au/popular-cookies/oreo-dunked-in-cadbury-chocolate-original-6-pack-197g)
+- [ ] Dark & White Chocolate — Indonesia
+  Source: [source](https://www.blibli.com/p/oreo-biskuit-dark-white-chocolate-regular-105-g/is--MOZ-48817-00464-00001)
+- [ ] Double Stuf Mint — Australia
+  Source: [source](https://www.oreo.com.au/popular-cookies/oreo-double-stuff-mint-136g)
 - [ ] Hot Chicken Wing — China — 2018
 - [ ] Strawberry Creme — Indonesia
   Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
+- [ ] Uji Matcha — Japan — 2016
+  Source: [source](https://soranews24.com/2016/03/28/we-try-the-new-full-sized-matcha-oreo-cookies-from-japan/)
 - [ ] Wasabi — China — 2018
 
 ---
