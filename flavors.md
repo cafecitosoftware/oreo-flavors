@@ -49,6 +49,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Latte — 2019
+  Source: [source](https://www.brandeating.com/2022/03/new-mocha-caramel-latte-oreos-arriving-april-2022.html?hl=en)
 
 ## Seasonal & limited editions
 
