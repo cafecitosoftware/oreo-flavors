@@ -77,6 +77,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
 - [ ] Strawberries & Creme — 2013
+- [ ] Strawberry Frosted Donut — 2021 · [source](https://www.perfumerflavorist.com/flavor/sweet-applications/news/21875245/oreo-to-release-limited-edition-strawberry-frosted-donut-flavor)
 - [ ] Watermelon — 2013
 
 ## Collaborations
