@@ -61,6 +61,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
@@ -68,8 +70,9 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
-- [ ] Piña Colada Thins — 2018 · [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Peppermint / Candy Cane — 2012
+- [ ] Piña Colada Thins — 2018
+  Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Pumpkin Spice — 2014
 - [ ] Red Velvet — 2015
 - [ ] Root Beer Float — 2014
