@@ -62,6 +62,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
 - [ ] Fruit Punch — 2014
+- [ ] Hot & Spicy Cinnamon — 2018 · [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
