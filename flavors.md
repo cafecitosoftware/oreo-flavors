@@ -61,6 +61,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
@@ -95,8 +97,9 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 
 Additional regional releases are welcome. Source: [Chicago Sun-Times (China launches)](https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi).
 
+- [ ] Blueberry Ice Cream — Indonesia
+  Source: [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
 - [ ] Hot Chicken Wing — China — 2018
-- [ ] Blueberry Ice Cream — Indonesia · [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
 - [ ] Wasabi — China — 2018
 
 ---
