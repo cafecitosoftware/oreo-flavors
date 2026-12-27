@@ -31,6 +31,7 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Mini Original
 - [ ] Thins Original
 - [ ] Thins Golden
+- [ ] Irish Creme Thins — 2025 · [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Thins Mint
 - [ ] Thins Chocolate Ganache
 - [ ] Gluten Free Original
