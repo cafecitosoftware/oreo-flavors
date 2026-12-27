@@ -61,11 +61,14 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
+- [ ] Jelly Donut — 2017
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
-- [ ] Jelly Donut — 2017 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
