@@ -39,6 +39,10 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Gluten Free Lemon
 - [ ] Gluten Free Mint
 - [ ] Zero Sugar
+- [ ] The Most Oreo Oreo — 2023
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
+- [ ] Thins Lemon
+  Source: [source](https://www.oreo.com/collections/all?collection=Fudge+Covered&collection=Thins&productType=Cookies)
 - [ ] Mini Peanut Butter — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 
@@ -67,20 +71,34 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
   Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
+- [ ] Key Lime Pie — 2015
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Limeade — 2014
+- [ ] Maple Creme — 2019
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Marshmallow Crispy — 2014
+- [ ] Mississippi Mud Pie — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
 - [ ] Peppermint / Candy Cane — 2012
+- [ ] Piña Colada Thins — 2018
+  Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Pumpkin Spice — 2014
 - [ ] Red Velvet — 2015
 - [ ] Root Beer Float — 2014
 - [ ] S'mores — 2015
+- [ ] Salted Caramel Brownie — 2021
+  Source: [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Salted Caramel Shortbread (Golden wafers)
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
 - [ ] Strawberries & Creme — 2013
+- [ ] Strawberry Frosted Donut — 2021
+  Source: [source](https://www.perfumerflavorist.com/flavor/sweet-applications/news/21875245/oreo-to-release-limited-edition-strawberry-frosted-donut-flavor)
+- [ ] Waffles & Syrup — 2017
+  Source: [source](https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/)
 - [ ] Watermelon — 2013
 
 ## Collaborations
@@ -90,9 +108,13 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] BTS (Brown Sugar Pancake) — 2026
 - [ ] Coca-Cola — 2024
 - [ ] DQ Blizzard
+- [ ] Peeps — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
 - [ ] Selena Gomez (Horchata-inspired) — 2025
+- [ ] Sour Patch Kids — 2024
+  Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Swedish Fish — 2016
 
 ## International & regional flavors
@@ -100,6 +122,8 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 Additional regional releases are welcome. Source: [Chicago Sun-Times (China launches)](https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi).
 
 - [ ] Hot Chicken Wing — China — 2018
+- [ ] Strawberry Creme — Indonesia
+  Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
 - [ ] Wasabi — China — 2018
 
 ---
