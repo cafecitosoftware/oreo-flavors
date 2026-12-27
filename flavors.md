@@ -121,6 +121,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
   Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Pumpkin Spice — 2014
 - [ ] Red Velvet — 2015
+- [ ] Rocky Road Trip — 2018
+  Source: [source](https://www.taquitos.net/cookies/Rocky-Road-Trip-Oreo)
 - [ ] Root Beer Float — 2014
 - [ ] S'mores — 2015
 - [ ] Salted Caramel Brownie — 2021
