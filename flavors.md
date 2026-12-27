@@ -67,6 +67,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Marshmallow Crispy — 2014
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
+- [ ] Mississippi Mud Pie — 2017 · [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Peanut Butter & Jelly — 2017
 - [ ] Peppermint / Candy Cane — 2012
 - [ ] Pumpkin Spice — 2014
