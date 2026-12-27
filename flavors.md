@@ -68,6 +68,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
+- [ ] Piña Colada Thins — 2018 · [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Peppermint / Candy Cane — 2012
 - [ ] Pumpkin Spice — 2014
 - [ ] Red Velvet — 2015
