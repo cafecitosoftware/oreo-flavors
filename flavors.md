@@ -49,6 +49,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Pistachio — 2018
+  Source: [source](https://www.tastingtable.com/695300/new-oreo-flavors/)
 
 ## Seasonal & limited editions
 
