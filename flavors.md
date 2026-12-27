@@ -66,6 +66,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
 - [ ] Mystery (Fruity Pebbles) — 2017
+- [ ] Maple Creme — 2019 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
 - [ ] Peppermint / Candy Cane — 2012
