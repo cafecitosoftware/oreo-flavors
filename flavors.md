@@ -144,6 +144,8 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] DQ Blizzard
 - [ ] Dunkin' Donuts Mocha — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
+- [ ] Marvel Stuf of Doom (Toasted Marshmallow) — 2026
+  Source: [source](https://www.prnewswire.com/news-releases/introducing-the-marvel-oreo-stuf-of-doom-cookies-the-culmination-of-marvel-and-the-oreo-brands-iconic-collaboration-302692099.html)
 - [ ] Peeps — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
