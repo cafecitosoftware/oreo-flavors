@@ -52,8 +52,9 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Blueberry Pie — 2016
 - [ ] Candy Corn — 2012
 - [ ] Caramel Apple — 2014
+- [ ] Cherry Cola — 2018
+  Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Chicken & Waffles — 2026
-- [ ] Cherry Cola — 2018 · [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Churro
 - [ ] Cinnamon Bun
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
