@@ -29,6 +29,7 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Mega Stuf
 - [ ] The Most Stuf
 - [ ] Mini Original
+- [ ] Mini Peanut Butter — 2025 · [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Thins Original
 - [ ] Thins Golden
 - [ ] Thins Mint
