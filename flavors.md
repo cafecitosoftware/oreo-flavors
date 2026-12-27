@@ -101,6 +101,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Gingerbread — 2012
 - [ ] Hot & Spicy Cinnamon — 2018
   Source: [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
+- [ ] Hot Cocoa — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/10/31/review-limited-edition-hot-cocoa-oreo-cookies/?noamp=mobile)
 - [ ] Jelly Donut — 2017
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Kettle Corn — 2018
