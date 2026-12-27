@@ -139,6 +139,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 
 Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour archive](https://www.glamour.com/story/special-oreos-flavors-limited-edition), [2016–2017 history](https://www.historyoasis.com/post/discontinued-oreos), [Post Malone announcement](https://www.prnewswire.com/news-releases/oreo-and-post-malone-team-up-to-bring-fans-what-posty-calls-the-best-oreo-ever-302357500.html), [Selena Gomez announcement](https://www.prnewswire.com/news-releases/the-oreo-brand-and-global-artist-selena-gomez-dream-up-an-iconic-new-oreo-cookie-by-selena-for-selenators-302459696.html), [OREO BTS](https://www.oreo.com/products/bts-brown-sugar-pancake).
 
+- [ ] Baskin-Robbins Mint Chocolate Chip — 2019
+  Source: [source](https://www.taquitos.net/cookies/Baskin-Robbins-Mint-Chocolate-Chip-Oreo)
 - [ ] BTS (Brown Sugar Pancake) — 2026
 - [ ] Coca-Cola — 2024
 - [ ] DQ Blizzard
