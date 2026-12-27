@@ -54,6 +54,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
 - [ ] Chocolate Covered Pretzel — 2025
+- [ ] Chocolate Marshmallow — 2020 · [source](https://www.wral.com/archive/18868726/)
 - [ ] Churro
 - [ ] Cinnamon Bun
 - [ ] Cookie Dough — 2014
