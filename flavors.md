@@ -89,6 +89,7 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
 - [ ] Selena Gomez (Horchata-inspired) — 2025
+- [ ] Sour Patch Kids — 2024 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Swedish Fish — 2016
 
 ## International & regional flavors
