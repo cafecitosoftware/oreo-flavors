@@ -64,6 +64,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Blueberry Pie — 2016
 - [ ] Brookie-O — 2021
   Source: [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
+- [ ] Brownie Batter — 2015
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Candy Corn — 2012
 - [ ] Caramel Apple — 2014
 - [ ] Caramel Coconut — 2020
