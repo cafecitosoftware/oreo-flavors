@@ -20,6 +20,8 @@ United States; both current and past releases. No guarantee of current availabil
 - [ ] Mint
 - [ ] Peanut Butter
 - [ ] Toffee Crunch
+- [ ] Chocolate Hazelnut (Chocolate wafers) — 2021
+  Source: [source](https://www.brandeating.com/2021/01/new-oreo-chocolate-hazelnut-and-java-chip-cookies-land-on-store-shelves.html?hl=en)
 
 ## Cookie & filling variations
 
