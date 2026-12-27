@@ -97,6 +97,7 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 
 - [ ] Hot Chicken Wing — China — 2018
 - [ ] Wasabi — China — 2018
+- [ ] Strawberry Creme — Indonesia · [source](https://www.snack-central.com/id-en/brands/oreo/)
 
 ---
 
