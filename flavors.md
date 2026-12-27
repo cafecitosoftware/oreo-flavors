@@ -27,6 +27,7 @@ Different cookie formats are included for collectors who want to count them sepa
 
 - [ ] Double Stuf
 - [ ] Mega Stuf
+- [ ] Loaded — 2025 · [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] The Most Stuf
 - [ ] Mini Original
 - [ ] Thins Original
