@@ -32,6 +32,7 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Thins Original
 - [ ] Thins Golden
 - [ ] Thins Mint
+- [ ] Thins Lemon · [source](https://www.oreo.com/collections/all?collection=Fudge+Covered&collection=Thins&productType=Cookies)
 - [ ] Thins Chocolate Ganache
 - [ ] Gluten Free Original
 - [ ] Gluten Free Double Stuf
