@@ -65,6 +65,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
+- [ ] Jelly Donut — 2017 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
 - [ ] Peanut Butter & Jelly — 2017
