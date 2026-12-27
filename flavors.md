@@ -61,9 +61,12 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
-- [ ] Kettle Corn — 2018 · [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
+- [ ] Kettle Corn — 2018
+  Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Limeade — 2014
 - [ ] Marshmallow Crispy — 2014
 - [ ] Mystery (Fruity Pebbles) — 2017
