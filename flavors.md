@@ -28,6 +28,7 @@ Different cookie formats are included for collectors who want to count them sepa
 - [ ] Double Stuf
 - [ ] Mega Stuf
 - [ ] The Most Stuf
+- [ ] The Most Oreo Oreo — 2023 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Mini Original
 - [ ] Thins Original
 - [ ] Thins Golden
