@@ -51,6 +51,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Blackout Cake — 2023
 - [ ] Blueberry Pie — 2016
 - [ ] Candy Corn — 2012
+- [ ] Carrot Cake — 2019 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
 - [ ] Chocolate Covered Pretzel — 2025
