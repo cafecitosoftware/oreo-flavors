@@ -55,6 +55,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Chicken & Waffles — 2026
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Churro
+- [ ] Cherry Blossom Matcha Thins — 2025 · [source](https://www.brandeating.com/2025/05/oreo-giving-away-1000-packages-of-cherry-blossom-matcha-oreo-thins.html)
 - [ ] Cinnamon Bun
 - [ ] Cookie Dough — 2014
 - [ ] Cookies & Creme
