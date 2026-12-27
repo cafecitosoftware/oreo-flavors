@@ -64,6 +64,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
+- [ ] Key Lime Pie — 2015 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Marshmallow Crispy — 2014
 - [ ] Mystery (Fruity Pebbles) — 2017
 - [ ] Neapolitan
