@@ -53,6 +53,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Candy Corn — 2012
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
+- [ ] Cherry Cola — 2018 · [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Churro
 - [ ] Cinnamon Bun
