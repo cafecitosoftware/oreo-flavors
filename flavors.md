@@ -49,6 +49,10 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Thins Salted Caramel — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/06/spotted-on-shelves-salted-caramel-and-coconut-oreo-thins/)
+- [ ] Thins Coconut — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/2017/06/14/review-coconut-oreo-thins/)
 
 ## Seasonal & limited editions
 
@@ -144,10 +148,14 @@ Sources: [Snack History](https://www.snackhistory.com/oreo-flavors/), [Glamour a
 - [ ] DQ Blizzard
 - [ ] Dunkin' Donuts Mocha — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
+- [ ] Marvel Stuf of Doom (Toasted Marshmallow) — 2026
+  Source: [source](https://www.prnewswire.com/news-releases/introducing-the-marvel-oreo-stuf-of-doom-cookies-the-culmination-of-marvel-and-the-oreo-brands-iconic-collaboration-302692099.html)
 - [ ] Peeps — 2017
   Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Post Malone (Salted Caramel & Shortbread) — 2025
 - [ ] Reese's Peanut Butter Cup — 2014
+- [ ] Reese's Peanut Buttery Creme (Cookie Crumbs) — 2025
+  Source: [source](https://hershey.gcs-web.com/news-releases/news-release-details/reeses-and-oreor-brands-announce-iconic-collaboration-finally)
 - [ ] Selena Gomez (Horchata-inspired) — 2025
 - [ ] Sour Patch Kids — 2024
   Source: [source](https://www.eatthis.com/most-unique-oreo-flavors/)
