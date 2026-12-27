@@ -159,6 +159,8 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 
 - [ ] Blueberry Ice Cream — Indonesia
   Source: [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
+- [ ] Cadbury Chocolate Coated Original — Australia
+  Source: [source](https://www.oreo.com.au/popular-cookies/oreo-dunked-in-cadbury-chocolate-original-6-pack-197g)
 - [ ] Hot Chicken Wing — China — 2018
 - [ ] Strawberry Creme — Indonesia
   Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
