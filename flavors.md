@@ -54,7 +54,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Caramel Apple — 2014
 - [ ] Chicken & Waffles — 2026
 - [ ] Chocolate Covered Pretzel — 2025
-- [ ] Chocolate Marshmallow — 2020 · [source](https://www.wral.com/archive/18868726/)
+- [ ] Chocolate Marshmallow — 2020
+  Source: [source](https://www.wral.com/archive/18868726/)
 - [ ] Churro
 - [ ] Cinnamon Bun
 - [ ] Cookie Dough — 2014
@@ -62,6 +63,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
