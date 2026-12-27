@@ -159,6 +159,8 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 
 - [ ] Blueberry Ice Cream — Indonesia
   Source: [source](https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001)
+- [ ] Dark & White Chocolate — Indonesia
+  Source: [source](https://www.blibli.com/p/oreo-biskuit-dark-white-chocolate-regular-105-g/is--MOZ-48817-00464-00001)
 - [ ] Hot Chicken Wing — China — 2018
 - [ ] Strawberry Creme — Indonesia
   Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
