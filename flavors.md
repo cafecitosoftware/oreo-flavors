@@ -75,6 +75,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cherry Cola — 2018
   Source: [source](https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/)
 - [ ] Chicken & Waffles — 2026
+- [ ] Chocolate Confetti Cake — 2022
+  Source: [source](https://www.mondelezinternational.com/news/oreo-celebrates-110th-birthday/)
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Chocolate Hazelnut (Golden wafers) — 2018
   Source: [source](https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors)
