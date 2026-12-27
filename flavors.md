@@ -56,6 +56,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Churro
 - [ ] Cinnamon Bun
+- [ ] Cookie Butter — 2017 · [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Cookie Dough — 2014
 - [ ] Cookies & Creme
 - [ ] Cotton Candy — 2015
