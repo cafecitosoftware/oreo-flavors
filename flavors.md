@@ -61,6 +61,7 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Firework — 2017 · [source](https://www.eatthis.com/most-unique-oreo-flavors/)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
