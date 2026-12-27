@@ -61,6 +61,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
@@ -73,7 +75,8 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Red Velvet — 2015
 - [ ] Root Beer Float — 2014
 - [ ] S'mores — 2015
-- [ ] Salted Caramel Brownie — 2021 · [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
+- [ ] Salted Caramel Brownie — 2021
+  Source: [source](https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/)
 - [ ] Salted Caramel Shortbread (Golden wafers)
 - [ ] Snickerdoodle — 2022
 - [ ] Space Dunk — 2024
