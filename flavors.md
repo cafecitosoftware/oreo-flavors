@@ -56,12 +56,15 @@ U.S. releases, including discontinued flavors and returning favorites. Sources: 
 - [ ] Chocolate Covered Pretzel — 2025
 - [ ] Churro
 - [ ] Cinnamon Bun
-- [ ] Cookie Butter — 2017 · [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
+- [ ] Cookie Butter — 2017
+  Source: [source](https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/)
 - [ ] Cookie Dough — 2014
 - [ ] Cookies & Creme
 - [ ] Cotton Candy — 2015
 - [ ] Deep Fried — 2026
 - [ ] Dirt Cake — 2024
+- [ ] Frosted Sprinkle — 2026
+  Source: [Walmart product listing](https://www.walmart.com/ip/20798009037)
 - [ ] Fruit Punch — 2014
 - [ ] Gingerbread — 2012
 - [ ] Limeade — 2014
