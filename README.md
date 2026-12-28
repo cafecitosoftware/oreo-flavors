@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  The community-maintained Oreo tasting checklist for curious cookie collectors around the world.
+  A community-maintained Oreo flavor list and tasting checklist for curious cookie collectors around the world.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 ## 🍪 The checklist
 
-From the original cookie to limited releases and unusual international flavors, this project lets you build a personal record of what you have tried. It's a growing, source-supported catalog of sandwich cookies and selected product variations.
+From the original cookie to limited-edition Oreos and unusual international flavors, this project lets you build a personal record of what you have tried. It's a growing, source-supported catalog of sandwich cookies and selected product variations.
 
 | Collection | A taste of what's inside |
 | :--- | :--- |
@@ -42,7 +42,7 @@ The catalog is not exhaustive or a guarantee of current store availability. The 
 
 ## ✅ Start your personal tasting collection
 
-You only need a GitHub account — no app, installation, database, or subscription.
+Start your own Oreo tasting challenge by tracking the flavors you have tried. You only need a GitHub account — no app, installation, database, or subscription.
 
 1. **[Fork this repository](https://github.com/cafecitosoftware/oreo-flavors/fork)** to create your own copy.
 2. Open `flavors.md` in your fork and select the pencil icon to edit it.
