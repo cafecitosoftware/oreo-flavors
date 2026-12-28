@@ -8,11 +8,12 @@ Everyone is welcome to help improve the catalog. You do not need programming exp
 | --- | --- |
 | Suggest a missing flavor | [Open a new flavor issue](https://github.com/cafecitosoftware/oreo-flavors/issues/new?template=new-flavor.yml). |
 | Correct a name, date, region, or source | [Open a catalog correction issue](https://github.com/cafecitosoftware/oreo-flavors/issues/new?template=catalog-correction.yml). |
+| Share a discovery, tasting review, collection, or early idea | Join [GitHub Discussions](https://github.com/cafecitosoftware/oreo-flavors/discussions); see the [discussion guide](DISCUSSIONS.md). |
 | Suggest a project improvement | [Open a project suggestion](https://github.com/cafecitosoftware/oreo-flavors/issues/new?template=project-suggestion.yml). |
 | Add or fix an entry myself | Open a pull request against the upstream repository's `main` branch. |
 | Track what I have tasted | [Fork the repository](https://github.com/cafecitosoftware/oreo-flavors/fork) and update your own checklist. |
 
-Before submitting, search [flavors.md](flavors.md) and existing issues and pull requests for duplicates. If you find an open discussion about the same product, add your evidence there instead.
+Before submitting, search [flavors.md](flavors.md) and existing issues and pull requests for duplicates. If you find an open discussion about the same product, add your evidence there first. When evidence supports a catalog change, submit or update a relevant issue or pull request and link the discussion.
 
 ## What belongs in the catalog?
 

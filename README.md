@@ -77,6 +77,12 @@ These are sample checkmarks only; the [master checklist](flavors.md) remains unc
 
 When the community adds new releases, open your fork and choose **Sync fork → Update branch**. If GitHub reports a conflict, keep your existing checkmarks and add the new entries unchecked. Never discard your personal commits just to synchronize. You can also copy new entries manually from the upstream checklist.
 
+## 💬 Join the collector community
+
+Visit [GitHub Discussions](https://github.com/cafecitosoftware/oreo-flavors/discussions) to share flavor discoveries, tasting reviews, collection showcases, and ideas with other Oreo fans. New collectors are welcome!
+
+Use discussions for conversations and early ideas; use the [issue templates](https://github.com/cafecitosoftware/oreo-flavors/issues/new/choose) when you have a concrete catalog addition, correction, or project proposal. Read our [discussion guide](DISCUSSIONS.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before posting.
+
 ## 🌍 Help build the collection
 
 Found an Oreo we missed? Anyone can contribute — even without programming experience.
@@ -111,6 +117,7 @@ There is no cost and no commitment. A star is a simple way to support the projec
 | [flavors.md](flavors.md) | The master flavor checklist |
 | [tasting-notes.md](tasting-notes.md) | Optional personal tasting journal |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to suggest or add varieties |
+| [DISCUSSIONS.md](DISCUSSIONS.md) | Collector community, conversation, and moderation guide |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community behavior and moderation |
 | [LICENSE](LICENSE) | MIT license |
 
