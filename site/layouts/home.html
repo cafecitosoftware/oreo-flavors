@@ -50,7 +50,7 @@
             <button id="export-progress" class="text-button" type="button">Export progress</button>
             <button id="import-progress" class="text-button" type="button">Import progress</button>
             <input id="progress-file" type="file" accept=".json,application/json" hidden>
-            <p class="backup-help">Back up your checkmarks or merge a backup from another browser.</p>
+            <p class="backup-help">Back up checkmarks and private tasting notes, or merge a backup from another browser. Keep your backup private.</p>
             <p id="backup-status" role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -66,8 +66,8 @@
         </div>
         <a class="button secondary" href="{{ $repo }}/issues/new?template=new-flavor.yml">+ Suggest a flavor</a>
       </div>
-      <noscript><p class="notice">JavaScript is disabled. You can browse the entire catalog, but personal checkmarks require JavaScript.</p></noscript>
-      <p class="notice" id="storage-notice" hidden>Your browser is not allowing local storage. Progress will last only until you leave or refresh this page.</p>
+      <noscript><p class="notice">JavaScript is disabled. You can browse the entire catalog, but personal checkmarks and notes require JavaScript.</p></noscript>
+      <p class="notice" id="storage-notice" hidden>Your browser is not allowing local storage. Checkmarks and notes may last only until you leave or refresh this page.</p>
       <div id="controls" class="controls" hidden>
         <div class="search-wrap">
           <label for="search">Search flavors</label>
@@ -110,6 +110,15 @@
           <select id="catalog-view">
             <option value="collection">Collection</option>
             <option value="year">Release history (newest first)</option>
+          </select>
+        </div>
+        <div class="filter-wrap">
+          <label for="journal-filter">My tasting journal</label>
+          <select id="journal-filter">
+            <option value="all">All flavors</option>
+            <option value="recorded">With journal entries</option>
+            <option value="favorites">Would buy again</option>
+            <option value="top-rated">Rated 4–5 stars</option>
           </select>
         </div>
         <p class="filter-help">Release years refer to documented releases or rereleases, not current stock. Availability is shown only as recorded in the catalog.</p>
@@ -160,6 +169,10 @@
               </details>
               {{ end }}
             </div>
+            <div class="journal-row" hidden>
+              <button class="text-button journal-edit" type="button" aria-label="Add tasting notes for {{ .name }}">Add tasting notes</button>
+              <span class="journal-summary"></span>
+            </div>
           </li>
           {{ end }}
         </ul>
@@ -174,11 +187,54 @@
       </div>
       <div id="history-view" hidden></div>
       <div class="bottom-actions">
-        <p>Progress is stored in this browser on this device, not in the public catalog.</p>
+        <p>Checkmarks and tasting notes stay in this browser, not in the public catalog.</p>
         <button class="text-button danger" type="button" id="reset-progress" hidden>Reset tasting progress</button>
       </div>
     </section>
   </main>
+
+  <dialog id="journal-dialog" aria-labelledby="journal-title" aria-describedby="journal-help">
+    <form id="journal-form">
+      <h2 id="journal-title">Tasting notes</h2>
+      <p id="journal-help">All fields are optional. Notes are private to this browser. Saving does not change your checkmark.</p>
+      <div class="journal-fields">
+        <div>
+          <label for="journal-rating">Rating</label>
+          <select id="journal-rating" autofocus>
+            <option value="">Not rated</option>
+            <option value="1">★☆☆☆☆ — 1 / 5</option>
+            <option value="2">★★☆☆☆ — 2 / 5</option>
+            <option value="3">★★★☆☆ — 3 / 5</option>
+            <option value="4">★★★★☆ — 4 / 5</option>
+            <option value="5">★★★★★ — 5 / 5</option>
+          </select>
+        </div>
+        <div>
+          <label for="journal-date">Tasting date</label>
+          <input id="journal-date" type="date" max="9999-12-31">
+        </div>
+        <div>
+          <label for="journal-buy">Would buy again?</label>
+          <select id="journal-buy">
+            <option value="">Not decided</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Maybe</option>
+          </select>
+        </div>
+        <div class="journal-notes-field">
+          <label for="journal-notes">Tasting notes (optional, up to 1,000 characters)</label>
+          <textarea id="journal-notes" maxlength="1000" rows="4" placeholder="What did you think of the flavor?"></textarea>
+        </div>
+      </div>
+      <p id="journal-error" role="alert" hidden></p>
+      <div class="journal-actions">
+        <button class="button secondary" id="journal-cancel" type="button">Cancel</button>
+        <button class="button primary" id="journal-save" type="submit">Save notes</button>
+        <button class="text-button danger" id="journal-delete" type="button" hidden>Delete entry</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
