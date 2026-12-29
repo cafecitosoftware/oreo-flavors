@@ -56,7 +56,7 @@ Download a file using its GitHub **Raw** or download button. See the [data dicti
 
 A mobile-friendly Hugo tracker is included in this repository. Browse and search the catalog, check off flavors, and track your personal progress in your browser without a GitHub account. When GitHub Pages is enabled, the site is published at [the tracker URL](https://cafecitosoftware.github.io/oreo-flavors/).
 
-See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser.
+See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser. Use **Export progress** to download a JSON backup and **Import progress** to merge it on another browser or device without losing existing checkmarks. No account or upload is required.
 
 ## ✅ Start your personal tasting collection
 
