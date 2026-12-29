@@ -1,0 +1,11 @@
+{{- /* HTTP(S) destinations on a different origin open separately. Relative,
+       fragment-only, mailto/tel and same-origin links keep normal navigation. */ -}}
+{{- $url := urls.Parse .href -}}
+{{- $base := urls.Parse site.BaseURL -}}
+{{- $scheme := lower ($url.Scheme | default $base.Scheme) -}}
+{{- $baseScheme := lower $base.Scheme -}}
+{{- $port := $url.Port | default (cond (eq $scheme "https") "443" "80") -}}
+{{- $basePort := $base.Port | default (cond (eq $baseScheme "https") "443" "80") -}}
+{{- $external := and $url.Host (in (slice "http" "https") $scheme) (or (ne (lower $url.Hostname) (lower $base.Hostname)) (ne $scheme $baseScheme) (ne $port $basePort)) -}}
+<a href="{{ .href }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}{{ if $external }}<span class="external-link-icon" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>{{ end }}</a>
+{{- /* Keep whitespace around inline Markdown links controlled by Goldmark. */ -}}
