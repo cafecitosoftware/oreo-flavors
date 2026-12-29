@@ -36,7 +36,7 @@ class TrackerHTML(HTMLParser):
             self.canonical_url = attrs.get("href")
         if tag == "a" and "star-link" in attrs.get("class", "").split():
             self.star_url = attrs.get("href")
-        if tag == "progress":
+        if tag == "progress" and attrs.get("id") == "progress":
             self.progress_max = attrs.get("max")
         if tag in ("a", "link", "script", "img"):
             url = attrs.get("href") or attrs.get("src")
@@ -66,6 +66,9 @@ def main():
     for suffix in ("", "/blob/main/CONTRIBUTING.md", "/issues/new?template=new-flavor.yml"):
         assert "https://github.com/cafecitosoftware/oreo-flavors" + suffix in parser.urls, f"Missing project link: {suffix}"
     assert parser.star_url == "https://github.com/cafecitosoftware/oreo-flavors", "Star action must lead to repository"
+    for badge in ("cookie-rookie", "explorer", "collector", "master", "legend", "global-collector"):
+        path = ROOT / "public" / "badges" / (badge + ".svg")
+        assert path.is_file() and "<svg" in path.read_text(encoding="utf-8"), f"Missing achievement badge: {badge}"
     print(f"Hugo site validated: {len(expected)} flavors, stable IDs, five categories, assets, and project links.")
 
 
