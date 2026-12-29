@@ -46,6 +46,9 @@
           </div>
           <progress id="progress" value="0" max="{{ $total }}" aria-label="Flavor collection progress"></progress>
           <p id="progress-label" aria-live="polite">Your next cookie awaits.</p>
+          <div id="share-controls" hidden>
+            <button id="open-share" class="button primary" type="button" aria-haspopup="dialog">Share my progress</button>
+          </div>
           <div id="backup-controls" class="backup-controls" hidden>
             <button id="export-progress" class="text-button" type="button">Export progress</button>
             <button id="import-progress" class="text-button" type="button">Import progress</button>
@@ -193,6 +196,21 @@
       </div>
     </section>
   </main>
+
+  <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-help">
+    <h2 id="share-title">Share your cookie collection</h2>
+    <p id="share-help">Only your tasted count, catalog total, percentage and tracker link are included. Your ratings and tasting notes stay private.</p>
+    <canvas id="share-card" width="1200" height="630" role="img" aria-label="Collection progress card" hidden></canvas>
+    <label for="share-text">Shareable text</label>
+    <textarea id="share-text" readonly rows="4" spellcheck="false"></textarea>
+    <div class="share-actions">
+      <button id="native-share" class="button primary" type="button" hidden>Share text</button>
+      <button id="copy-share" class="button secondary" type="button">Copy text</button>
+      <button id="download-share" class="button secondary" type="button" hidden>Download PNG card</button>
+      <button id="close-share" class="text-button" type="button">Close</button>
+    </div>
+    <p id="share-status" role="status" aria-live="polite"></p>
+  </dialog>
 
   <dialog id="journal-dialog" aria-labelledby="journal-title" aria-describedby="journal-help">
     <form id="journal-form">
