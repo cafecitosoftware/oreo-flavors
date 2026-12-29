@@ -259,7 +259,7 @@
   function downloadShare() {
     try {
       const png = shareCanvas.toDataURL("image/png");
-      if (!png.startsWith("data:image/png,")) throw new Error("PNG unavailable");
+      if (!png.startsWith("data:image/png;base64,")) throw new Error("PNG unavailable");
       const link = document.createElement("a");
       link.href = png;
       link.download = "oreo-collection-progress.png";
