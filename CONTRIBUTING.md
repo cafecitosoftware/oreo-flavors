@@ -29,6 +29,10 @@ Provide at least one credible source for each proposed addition or factual corre
 
 Include the product name, market/country, release year if known, and a brief explanation of what the source establishes. Leave uncertain information unknown; do not invent a year or claim a release is current without evidence. Do not upload private information or images you do not have permission to share.
 
+## Dataset redistribution
+
+The canonical factual catalog may be included in versioned Kaggle releases under the project's existing MIT terms where authorized. Contribute only material you have the right to share under those terms; preserve source titles and links, summarize facts rather than copying protected descriptions, and exclude private tasting records and third-party images. See the [dataset license note](LICENSE-DATA.md) and [Kaggle publishing guide](docs/kaggle.md).
+
 ## Submit a pull request
 
 1. Fork this repository.
