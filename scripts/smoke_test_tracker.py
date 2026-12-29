@@ -189,17 +189,17 @@ def journal_smoke(page, entries, width):
     assert page.evaluate("document.querySelector('#journal-dialog').getBoundingClientRect().width <= window.innerWidth")
     page.locator("#journal-save").click()
     assert page.locator("#journal-error").is_visible(), "An empty entry is not saved"
-    page.locator("#journal-rating").select_option("5")
+    page.locator("#rating-up").check()
     page.locator("#journal-date").fill("2026-12-01")
     page.locator("#journal-buy").select_option("yes")
     page.locator("#journal-notes").fill("Loved the creme! <b>Plain text</b>")
     page.locator("#journal-save").click()
     assert not dialog.is_visible()
-    assert "5/5 stars" in row.locator(".journal-summary").inner_text()
+    assert "Thumbs up" in row.locator(".journal-summary").inner_text()
     assert "Would buy again" in row.locator(".journal-summary").inner_text()
     page.reload()
     row.locator(".journal-edit").click()
-    assert page.locator("#journal-rating").input_value() == "5"
+    assert page.locator("#rating-up").is_checked()
     assert page.locator("#journal-date").input_value() == "2026-12-01"
     assert page.locator("#journal-buy").input_value() == "yes"
     assert page.locator("#journal-notes").input_value() == "Loved the creme! <b>Plain text</b>"
@@ -207,14 +207,14 @@ def journal_smoke(page, entries, width):
     page.locator("#journal-cancel").click()
     row.locator(".journal-edit").click()
     assert "Plain text" in page.locator("#journal-notes").input_value()
-    page.locator("#journal-rating").select_option("4")
+    page.locator("#rating-down").check()
     page.locator("#journal-notes").fill("Updated review")
     page.locator("#journal-save").click()
     page.locator("#journal-filter").select_option("favorites")
     assert visible_ids(page) == [first]
     page.locator("#catalog-view").select_option("year")
     assert visible_ids(page) == [first]
-    page.locator("#journal-filter").select_option("top-rated")
+    page.locator("#journal-filter").select_option("disliked")
     assert visible_ids(page) == [first]
     page.locator("#reset-filters").click()
     assert len(visible_ids(page)) == len(entries)
@@ -223,7 +223,7 @@ def journal_smoke(page, entries, width):
     page.locator("#reset-progress").click()
     page.reload()
     assert page.locator("#tried-count").inner_text() == "0"
-    assert "4/5 stars" in row.locator(".journal-summary").inner_text()
+    assert "Thumbs down" in row.locator(".journal-summary").inner_text()
     row.locator(".journal-edit").click()
     assert page.locator("#journal-notes").input_value() == "Updated review"
     page.once("dialog", lambda dialog: dialog.dismiss())
@@ -262,7 +262,7 @@ def backup_smoke(browser, url, catalog):
         checkmark(page, first).check()
         assert page.locator("#percent").inner_text() == f"{int(100 / len(entries) + 0.5)}%"
         page.locator(f'[data-flavor-id="{first}"] .journal-edit').click()
-        page.locator("#journal-rating").select_option("5")
+        page.locator("#rating-up").check()
         page.locator("#journal-notes").fill("Exported review")
         page.locator("#journal-save").click()
         with page.expect_download() as download_info:
@@ -271,7 +271,7 @@ def backup_smoke(browser, url, catalog):
         assert download.suggested_filename == "oreo-tasting-progress.json"
         backup = json.loads(download.path().read_text(encoding="utf-8"))
         assert backup == {"format": "oreo-flavor-tasting", "version": 2, "triedIds": [first],
-                          "journal": {first: {"rating": 5, "date": "", "notes": "Exported review", "buyAgain": ""}}}
+                          "journal": {first: {"rating": "up", "date": "", "notes": "Exported review", "buyAgain": ""}}}
 
     with browser.new_context() as context:
         page = context.new_page()
@@ -295,7 +295,7 @@ def backup_smoke(browser, url, catalog):
         upload(page, json.dumps({"format": "oreo-flavor-tasting", "version": 1, "triedIds": [first]}).encode())
         assert "Existing progress and notes kept" in page.locator("#backup-status").inner_text()
         invalid_record = {"format": "oreo-flavor-tasting", "version": 2, "triedIds": ["oreo-must-not-import"], "journal":
-                          {first: {"rating": 6, "date": "2026-02-30", "notes": "invalid", "buyAgain": ""}}}
+                          {first: {"rating": "invalid", "date": "2026-02-30", "notes": "invalid", "buyAgain": ""}}}
         for invalid in [b"not json", b'{"format":"oreo-flavor-tasting","version":2,"triedIds":[]}',
                         b'{"format":"oreo-flavor-tasting","version":1,"triedIds":["not an id"]}',
                         json.dumps(invalid_record).encode(), b"x" * (1024 * 1024 + 1)]:
