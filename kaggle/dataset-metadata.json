@@ -1,0 +1,16 @@
+{
+  "title": "Oreo Flavors Around the World",
+  "id": "bertcafecito/oreo-flavors",
+  "subtitle": "Community-maintained catalog of cookie releases and regional variants",
+  "description": "An independent fan-maintained catalog of documented Oreo sandwich-cookie flavors, variations, collaborations and regional releases. The original project compilation retains the existing MIT terms (see LICENSE and LICENSE-DATA.md); third-party material and trademarks are not licensed by this dataset. Release years can describe rereleases; unknown values are not estimates and listings do not establish current availability. GitHub is the canonical source: https://github.com/cafecitosoftware/oreo-flavors. Use version.json to reproduce the exact catalog snapshot.",
+  "licenses": [
+    {"name": "other"}
+  ],
+  "resources": [
+    {"path": "flavors.csv", "description": "One record per flavor and market; reference columns contain JSON arrays."},
+    {"path": "flavors.json", "description": "Canonical structured catalog."},
+    {"path": "flavors.schema.json", "description": "JSON Schema for the catalog."},
+    {"path": "data-dictionary.md", "description": "Column definitions and source scope."},
+    {"path": "version.json", "description": "Exact Git snapshot and SHA-256 checksums."}
+  ]
+}
