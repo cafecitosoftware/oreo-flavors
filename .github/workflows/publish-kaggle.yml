@@ -138,7 +138,8 @@ jobs:
             if curl --fail --silent --show-error --location --max-time 30 \
               -o "$RUNNER_TEMP/kaggle-public.zip" \
               https://www.kaggle.com/api/v1/datasets/download/bertcafecito/oreo-flavors \
-              && python scripts/verify_kaggle_download.py "$RUNNER_TEMP/kaggle-package" "$RUNNER_TEMP/kaggle-public.zip"; then
+              && python scripts/verify_kaggle_download.py "$RUNNER_TEMP/kaggle-package" "$RUNNER_TEMP/kaggle-public.zip" \
+              || python scripts/verify_kaggle_download.py "$RUNNER_TEMP/kaggle-package" --public-files; then
               echo "Verified public dataset: https://www.kaggle.com/datasets/bertcafecito/oreo-flavors"
               exit 0
             fi
