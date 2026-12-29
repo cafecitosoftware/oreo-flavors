@@ -430,6 +430,113 @@ def share_smoke(browser, url, catalog, width, height):
         print(f"{width}px: verified manual copy fallback without Web Share or clipboard permission.")
 
 
+def theme_print_smoke(browser, url, catalog, width, height):
+    entries = catalog["flavors"]
+    with browser.new_context(viewport={"width": width, "height": height},
+                             color_scheme="dark") as context:
+        page = context.new_page()
+        page.goto(url)
+        theme = page.locator("#theme-select")
+        assert theme.input_value() == "system"
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
+        assert not page.locator("#print-view").is_visible()
+        # Native keyboard selection and persistent explicit overrides.
+        theme.focus()
+        theme.press("Home")
+        theme.press("ArrowDown")
+        assert theme.input_value() == "light"
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "light"
+        page.reload()
+        assert theme.input_value() == "light"
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "light"
+
+        for appearance in ("light", "dark"):
+            theme.select_option(appearance)
+            assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == appearance
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            # Computed colors, including links, buttons, fields, notices, and selected ratings.
+            def contrast(selector, backdrop, minimum=4.5):
+                ratio = page.evaluate("""([selector, backdrop]) => {
+                    const fg = getComputedStyle(document.querySelector(selector)).color;
+                    const bg = getComputedStyle(document.querySelector(backdrop)).backgroundColor;
+                    function luminance(color) {
+                        const rgb = color.match(/[0-9.]+/g).slice(0,3).map(Number).map(v => {
+                            v /= 255;
+                            return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+                        });
+                        return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+                    }
+                    const a = luminance(fg), b = luminance(bg);
+                    return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+                }""", [selector, backdrop])
+                assert ratio >= minimum, f"{appearance}: {selector} contrast {ratio:.2f}"
+            contrast("body", "body")
+            contrast(".hero-copy > p", "body")
+            contrast(".percentage", ".progress-card")
+            contrast(".secondary", ".secondary")
+            contrast(".primary", ".primary")
+            contrast("#search", "#search")
+            contrast(".metadata", ".collection")
+            contrast(".sources summary", ".collection")
+            contrast(".site-header nav a", ".site-header")
+            contrast("#theme-select", "#theme-select")
+            contrast(".notice", ".notice")
+            contrast(".danger", "body")
+            page.locator(".journal-edit").first.click()
+            page.locator("#rating-up").check()
+            contrast(".rating-option:has(input:checked)", ".rating-option:has(input:checked)")
+            contrast("#journal-notes", "#journal-notes")
+            page.locator("#journal-cancel").click()
+            page.locator("#open-share").click()
+            contrast("#share-text", "#share-text")
+            page.locator("#close-share").click()
+
+        page.reload()
+        assert theme.input_value() == "dark"
+        page.emulate_media(color_scheme="light")
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
+        theme.select_option("system")
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "light"
+        page.emulate_media(color_scheme="dark")
+        assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
+
+        page.locator(".taste-checkbox").first.check()
+        page.locator(".journal-edit").first.click()
+        page.locator("#journal-notes").fill("PRIVATE PRINT TEST")
+        page.locator("#journal-save").click()
+        page.locator("#catalog-view").select_option("year")
+        page.locator("#search").fill("nonexistent-cookie-zzzzzz")
+        assert page.locator("#empty").is_visible()
+        page.evaluate("window.print = () => { window.printCalled = true; }")
+        print_button = page.locator("#print-checklist")
+        print_button.focus()
+        print_button.press("Enter")
+        assert page.evaluate("window.printCalled")
+        page.emulate_media(media="print")
+        assert page.locator("#print-view").is_visible()
+        assert not page.locator(".site-header").is_visible()
+        assert not page.locator(".catalog").is_visible()
+        assert not page.locator(".site-footer").is_visible()
+        assert page.locator("[data-print-id]:visible").count() == len(entries)
+        assert page.locator("[data-print-id]").evaluate_all(
+            "(rows) => rows.map(row => row.dataset.printId)") == [f["id"] for f in entries]
+        assert page.locator(".print-collection h2").all_text_contents() == [c["title"] for c in catalog["categories"]]
+        assert page.locator('[data-print-id][data-checked="true"]').count() == 1
+        assert page.locator("#print-progress").inner_text() == f"1 of {len(entries)} flavors tasted"
+        assert "PRIVATE PRINT TEST" not in page.locator("#print-view").inner_text()
+        assert page.locator("#print-view").evaluate("(e) => getComputedStyle(e).color") == "rgb(0, 0, 0)"
+        assert page.locator('[data-checked="true"] .print-box').evaluate(
+            "(e) => getComputedStyle(e, '::after').borderRightWidth") != "0px"
+        if width == 1440:
+            pdf = page.pdf(format="Letter", print_background=False)
+            assert pdf.startswith(b"%PDF") and len(pdf) > 10000
+        page.emulate_media(media="screen")
+        assert page.locator("#empty").is_visible()
+        assert page.locator("#catalog-view").input_value() == "year"
+        assert not page.locator("#print-view").is_visible()
+        print(f"{width}px: verified theme contrast, system changes, keyboard selection, persistence and full print checklist.")
+
+
 def main():
     catalog = json.loads((ROOT / "data/flavors.json").read_text(encoding="utf-8"))
     parser = TrackerHTML()
@@ -455,6 +562,7 @@ def main():
                     for width, height in [(1440, 1000), (390, 844), (320, 720)]:
                         smoke(browser, url, catalog, width, height)
                         share_smoke(browser, url, catalog, width, height)
+                        theme_print_smoke(browser, url, catalog, width, height)
                     backup_smoke(browser, url, catalog)
                     context = browser.new_context(java_script_enabled=False)
                     page = context.new_page()
@@ -464,6 +572,12 @@ def main():
                     assert page.locator(".taste-checkbox").first.is_disabled()
                     assert not page.locator(".journal-edit").first.is_visible()
                     assert not page.locator("#open-share").is_visible()
+                    assert not page.locator("#theme-controls").is_visible()
+                    page.emulate_media(color_scheme="dark")
+                    assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
+                    page.emulate_media(media="print")
+                    assert page.locator("[data-print-id]:visible").count() == len(catalog["flavors"])
+                    assert page.locator('[data-checked="true"]').count() == 0
                     context.close()
                     print("No JavaScript: full read-only catalog remains visible.")
                     context = browser.new_context()
@@ -471,6 +585,8 @@ def main():
                     page = context.new_page()
                     page.goto(url)
                     assert page.locator("#storage-notice").is_visible()
+                    page.locator("#theme-select").select_option("dark")
+                    assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
                     page.locator(".taste-checkbox").first.check()
                     assert page.locator("#tried-count").inner_text() == "1"
                     page.locator(".journal-edit").first.click()
