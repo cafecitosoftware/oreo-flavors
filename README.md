@@ -54,7 +54,7 @@ Download a file using its GitHub **Raw** or download button. See the [data dicti
 
 ## 📦 Kaggle dataset distribution
 
-The [Kaggle publishing guide](docs/kaggle.md) documents the versioned CSV/JSON package, source attribution, existing MIT terms and release workflow. GitHub remains the canonical catalog; private tasting records and images are not distributed.
+**[Download the dataset on Kaggle](https://www.kaggle.com/datasets/bertcafecito/oreo-flavors)**. The [Kaggle publishing guide](docs/kaggle.md) documents the versioned CSV/JSON package, source attribution, existing MIT terms and release workflow. GitHub remains the canonical catalog; private tasting records and images are not distributed.
 
 ## 🌐 Web tasting tracker
 
