@@ -52,6 +52,10 @@ progress::-webkit-progress-bar { background: #e9dece; border-radius: 99px; }
 progress::-webkit-progress-value { background: var(--green); border-radius: 99px; }
 progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 #progress-label { margin: 9px 0 0; font-size: .85rem; color: var(--muted); }
+.backup-controls { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 10px; border-top: 1px solid var(--line); }
+.backup-controls .text-button { padding-inline: 0; font-size: .9rem; }
+.backup-help, #backup-status { flex: 1 0 100%; margin: 0; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+#backup-status:not(:empty) { margin-top: 6px; color: var(--ink); }
 
 .catalog { padding: 32px 0 48px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
 .catalog-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 22px; }
