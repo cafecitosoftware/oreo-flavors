@@ -75,6 +75,31 @@
       <img class="hero-image" src="{{ "images/social-preview.jpg" | relURL }}" width="1280" height="640" alt="Playful chocolate sandwich cookie mascots with a coffee cup and a tasting checklist.">
     </section>
 
+    {{- $milestones := slice
+      (dict "id" "cookie-rookie" "title" "Cookie Rookie" "goal" 5 "unit" "flavors" "icon" "🍪")
+      (dict "id" "explorer" "title" "Explorer" "goal" 15 "unit" "flavors" "icon" "🧭")
+      (dict "id" "collector" "title" "Collector" "goal" 25 "unit" "flavors" "icon" "🏅")
+      (dict "id" "master" "title" "Master" "goal" 50 "unit" "flavors" "icon" "🏆")
+      (dict "id" "legend" "title" "Legend" "goal" 100 "unit" "flavors" "icon" "👑")
+      (dict "id" "global-collector" "title" "Global Collector" "goal" 5 "unit" "markets" "icon" "🌍") -}}
+    <details class="achievements" id="achievements" hidden>
+      <summary><span>Collector achievements</span><span id="achievement-count" aria-live="polite">0 of 6 unlocked</span></summary>
+      <p class="achievement-help">Optional milestones for your personal collection. Global Collector counts distinct documented markets of flavors you mark tasted that have an individual source. It does not track where you live or taste them.</p>
+      <div class="achievement-grid">
+        {{ range $milestones }}
+        {{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" width="292" height="30" viewBox="0 0 292 30" role="img"><title>Oreo collector: %s</title><rect width="292" height="30" rx="6" fill="#321c13"/><path d="M118 0h168a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H118z" fill="#31674c"/><g fill="#fffdf8" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle"><text x="59" y="19">Oreo collector</text><text x="205" y="19" font-weight="bold">%s</text></g></svg>` .title .title -}}
+        {{- $badge := resources.FromString (printf "badges/%s.svg" .id) $svg -}}
+        <article class="achievement" data-achievement="{{ .id }}" data-goal="{{ .goal }}" data-unit="{{ .unit }}" data-unlocked="false">
+          <div class="achievement-title"><span class="achievement-icon" aria-hidden="true">{{ .icon }}</span><h3>{{ .title }}</h3></div>
+          <p class="achievement-state">In progress</p>
+          <progress max="{{ .goal }}" value="0" aria-label="{{ .title }} progress"></progress>
+          <p class="achievement-progress">0 / {{ .goal }} {{ .unit }}</p>
+          <button type="button" class="button secondary achievement-share" disabled data-badge-url="{{ $badge.Permalink }}" data-badge-preview="{{ $badge.RelPermalink }}">Share badge</button>
+        </article>
+        {{ end }}
+      </div>
+    </details>
+
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div>
@@ -165,7 +190,7 @@
         </div>
         <ul class="flavor-list">
           {{ range $flavor := $entries }}
-          <li class="flavor" data-flavor-id="{{ .id }}" data-category="{{ .category }}" data-country="{{ .country | default "unknown" }}" data-year="{{ .release_year | default "unknown" }}" data-availability="{{ .status }}" data-search="{{ .name }} {{ .market | default "Unknown market" }}">
+          <li class="flavor" data-flavor-id="{{ .id }}" data-category="{{ .category }}" data-country="{{ .country | default "unknown" }}" data-market-verified="{{ if and .country .market (eq .reference_scope "entry") .references }}true{{ else }}false{{ end }}" data-year="{{ .release_year | default "unknown" }}" data-availability="{{ .status }}" data-search="{{ .name }} {{ .market | default "Unknown market" }}">
             <div class="flavor-content">
               <label class="flavor-label" for="flavor-{{ .id }}">
                 <input type="checkbox" id="flavor-{{ .id }}" class="taste-checkbox" data-id="{{ .id }}" disabled>
@@ -243,6 +268,19 @@
       <button id="close-share" class="text-button" type="button">Close</button>
     </div>
     <p id="share-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="achievement-dialog" aria-labelledby="achievement-dialog-title" aria-describedby="achievement-dialog-help">
+    <h2 id="achievement-dialog-title">Share your achievement</h2>
+    <p id="achievement-dialog-help">Copy badge Markdown into a GitHub README, issue or discussion. It shares only the chosen milestone and public tracker link, not your tasting notes or list of flavors. The badge is self-reported.</p>
+    <img id="achievement-badge-preview" alt="" width="292" height="30">
+    <label for="achievement-markdown">GitHub Markdown</label>
+    <textarea id="achievement-markdown" readonly rows="4" spellcheck="false"></textarea>
+    <div class="share-actions">
+      <button id="copy-achievement" class="button primary" type="button">Copy Markdown</button>
+      <button id="close-achievement" class="text-button" type="button">Close</button>
+    </div>
+    <p id="achievement-share-status" role="status" aria-live="polite"></p>
   </dialog>
 
   <dialog id="journal-dialog" aria-labelledby="journal-title" aria-describedby="journal-help">
