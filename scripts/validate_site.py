@@ -12,6 +12,7 @@ class TrackerHTML(HTMLParser):
         super().__init__()
         self.flavor_ids = []
         self.checkbox_ids = []
+        self.discovery = {}
         self.checks = []
         self.categories = []
         self.urls = []
@@ -23,6 +24,9 @@ class TrackerHTML(HTMLParser):
         attrs = dict(attrs)
         if tag == "li" and "data-flavor-id" in attrs:
             self.flavor_ids.append(attrs["data-flavor-id"])
+            self.discovery[attrs["data-flavor-id"]] = (
+                attrs.get("data-country"), attrs.get("data-year"), attrs.get("data-availability")
+            )
         if tag == "input" and attrs.get("type") == "checkbox":
             self.checkbox_ids.append(attrs.get("data-id"))
             self.checks.append("checked" in attrs)
@@ -47,6 +51,10 @@ def main():
     parser = TrackerHTML()
     parser.feed(html)
     assert parser.flavor_ids == expected, "Build must render all flavors in canonical order"
+    assert parser.discovery == {
+        f["id"]: (f["country"] or "unknown", str(f["release_year"] or "unknown"), f["status"])
+        for f in data["flavors"]
+    }, "Discovery metadata must match canonical country, release year and status"
     assert parser.checkbox_ids == expected, "Every flavor must have one matching stable-ID checkbox"
     assert not any(parser.checks), "Public catalog must start unchecked"
     assert parser.categories == [c["id"] for c in data["categories"]], "All collections must be rendered"
