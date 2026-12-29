@@ -50,6 +50,15 @@
   const progress = document.querySelector("#progress");
   const progressLabel = document.querySelector("#progress-label");
   const resultsCount = document.querySelector("#results-count");
+  const shareControls = document.querySelector("#share-controls");
+  const shareDialog = document.querySelector("#share-dialog");
+  const shareCanvas = document.querySelector("#share-card");
+  const shareText = document.querySelector("#share-text");
+  const shareStatus = document.querySelector("#share-status");
+  const shareNative = document.querySelector("#native-share");
+  const shareDownload = document.querySelector("#download-share");
+  const trackerUrl = document.querySelector('link[rel="canonical"]').href;
+  let shareSnapshot = null;
   const empty = document.querySelector("#empty");
   let tried = new Set();
 
@@ -116,9 +125,14 @@
     }
   }
 
-  function updateProgress() {
+  function collectionStatistics() {
+    const total = rows.length;
     const count = rows.filter(function (row) { return tried.has(row.dataset.flavorId); }).length;
-    const percentage = rows.length ? Math.round(count * 100 / rows.length) : 0;
+    return {count: count, total: total, percentage: total ? Math.round(count * 100 / total) : 0};
+  }
+
+  function updateProgress() {
+    const {count, percentage} = collectionStatistics();
     triedCount.textContent = count;
     progress.value = count;
     percent.textContent = percentage + "%";
@@ -126,6 +140,144 @@
     resetProgress.disabled = tried.size === 0;
     resetProgress.hidden = tried.size === 0;
   }
+
+  function shareSentence(stats) {
+    return "I've tasted " + stats.count + " of " + stats.total + " Oreo flavors (" + stats.percentage + "%)! Track your own cookie collection.";
+  }
+
+  function paintShareCard(stats) {
+    // The canvas consumes only aggregate counts and the canonical public URL.
+    // All artwork is already bundled with the site; no third-party service is called.
+    const ctx = shareCanvas.getContext("2d");
+    if (!ctx) return false;
+    ctx.fillStyle = "#321c13";
+    ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#f8f2e8";
+    ctx.fillRect(20, 20, 1160, 590);
+    ctx.fillStyle = "#321c13";
+    ctx.fillRect(670, 20, 510, 510);
+    const art = document.querySelector(".hero-image");
+    if (art && art.complete && art.naturalWidth > 0) {
+      // Crop to the cartoon mascots, avoiding the lettering on the left.
+      ctx.drawImage(art, art.naturalWidth * 0.56, 0, art.naturalWidth * 0.44, art.naturalHeight, 690, 38, 467, 492);
+    } else {
+      // A decorative cookie fallback keeps the offline card complete.
+      ctx.fillStyle = "#b66a39";
+      ctx.beginPath();
+      ctx.arc(925, 265, 145, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fff0ce";
+      ctx.beginPath();
+      ctx.arc(925, 275, 123, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#74402b";
+      ctx.beginPath();
+      ctx.arc(925, 255, 123, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#321c13";
+      [[880,215],[970,230],[920,295],[1000,285],[859,300]].forEach(function (point) {
+        ctx.beginPath(); ctx.arc(point[0], point[1], 9, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.fillStyle = "#803409";
+    ctx.font = "bold 24px system-ui, sans-serif";
+    ctx.fillText("OREO FLAVOR TASTING", 58, 72);
+    ctx.fillStyle = "#2c1912";
+    ctx.font = "bold 43px Georgia, serif";
+    ctx.fillText("My cookie collection", 58, 132, 570);
+    ctx.font = "bold 104px system-ui, sans-serif";
+    ctx.fillText(stats.count + " / " + stats.total, 58, 265, 570);
+    ctx.fillStyle = "#705a4f";
+    ctx.font = "30px system-ui, sans-serif";
+    ctx.fillText("flavors tasted", 64, 310);
+    ctx.fillStyle = "#31674c";
+    ctx.font = "bold 42px system-ui, sans-serif";
+    ctx.fillText(stats.percentage + "% complete", 58, 378);
+    ctx.fillStyle = "#e0d2c2";
+    ctx.fillRect(58, 405, 558, 18);
+    ctx.fillStyle = "#31674c";
+    ctx.fillRect(58, 405, stats.total ? 558 * stats.count / stats.total : 0, 18);
+    ctx.fillStyle = "#705a4f";
+    ctx.font = "23px system-ui, sans-serif";
+    ctx.fillText((stats.total - stats.count) + " flavors left to discover", 58, 473, 558);
+    ctx.fillStyle = "#321c13";
+    ctx.fillRect(20, 530, 1160, 80);
+    ctx.fillStyle = "#f8f2e8";
+    ctx.font = "bold 25px system-ui, sans-serif";
+    ctx.fillText("Start your own collection", 58, 563);
+    ctx.font = "23px system-ui, sans-serif";
+    ctx.fillText(trackerUrl, 58, 592, 1110);
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("Independent fan project · Cafecito Software", 1140, 563, 570);
+    ctx.textAlign = "left";
+    shareCanvas.setAttribute("aria-label", stats.count + " of " + stats.total + " flavors tasted, " + stats.percentage + " percent complete. " + trackerUrl);
+    return true;
+  }
+
+  function openShare() {
+    shareSnapshot = collectionStatistics();
+    shareText.value = shareSentence(shareSnapshot) + " " + trackerUrl;
+    shareStatus.textContent = "";
+    shareNative.hidden = typeof navigator.share !== "function";
+    shareCanvas.hidden = true;
+    shareDownload.hidden = true;
+    try {
+      if (paintShareCard(shareSnapshot)) {
+        shareCanvas.hidden = false;
+        shareDownload.hidden = false;
+      }
+    } catch (error) {
+      // The text share remains available even if canvas is blocked.
+    }
+    shareDialog.showModal();
+  }
+
+  async function copyShare() {
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(shareText.value);
+      shareStatus.textContent = "Shareable text copied.";
+    } catch (error) {
+      shareText.focus();
+      shareText.select();
+      // Readonly selected text is a dependable manual fallback on restricted browsers.
+      shareStatus.textContent = "Copy the selected text using your browser's copy command.";
+    }
+  }
+
+  async function nativeShare() {
+    if (!shareSnapshot) return;
+    try {
+      await navigator.share({title: "Oreo Flavor Tasting", text: shareSentence(shareSnapshot), url: trackerUrl});
+      shareStatus.textContent = "Share request completed.";
+    } catch (error) {
+      shareStatus.textContent = error && error.name === "AbortError" ? "Sharing canceled." : "Native sharing unavailable. Use Copy text or Download PNG card.";
+    }
+  }
+
+  function downloadShare() {
+    try {
+      const png = shareCanvas.toDataURL("image/png");
+      if (!png.startsWith("data:image/png,")) throw new Error("PNG unavailable");
+      const link = document.createElement("a");
+      link.href = png;
+      link.download = "oreo-collection-progress.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      shareStatus.textContent = "Progress card download started.";
+    } catch (error) {
+      shareStatus.textContent = "Image export unavailable. You can still copy the shareable text.";
+    }
+  }
+
+  document.querySelector("#open-share").addEventListener("click", openShare);
+  document.querySelector("#close-share").addEventListener("click", function () { shareDialog.close(); });
+  document.querySelector("#copy-share").addEventListener("click", copyShare);
+  shareNative.addEventListener("click", nativeShare);
+  shareDownload.addEventListener("click", downloadShare);
+  shareControls.hidden = false;
 
   function exportBackup() {
     const backup = {
