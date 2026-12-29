@@ -22,8 +22,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install schema validator
+        run: python3 -m pip install -r requirements-dev.txt
       - name: Run catalog tests
         run: python3 -m unittest discover -s tests -v
+      - name: Validate schema, stable IDs and generated outputs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          if [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA:data/flavors.json" 2>/dev/null; then
+            git show "$BASE_SHA:data/flavors.json" > "$RUNNER_TEMP/catalog-baseline.json"
+            python3 scripts/generate_catalog.py --check --baseline "$RUNNER_TEMP/catalog-baseline.json"
+          else
+            python3 scripts/generate_catalog.py --check
+          fi
       - name: Check catalog formatting
         run: python3 scripts/sort_catalog.py --check
       - name: Validate flavors.md

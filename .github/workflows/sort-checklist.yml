@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Repository-owned catalog/ branch to format (e.g. catalog/add-frosted-sprinkle)'
+        description: 'Repository-owned catalog/ branch to format (e.g. catalog/add-mini-chocolate-creme)'
         required: true
         type: string
 
@@ -43,22 +43,43 @@ jobs:
           ref: refs/heads/${{ inputs.branch }}
           path: contribution
           persist-credentials: true
-      - name: Format and validate catalog using trusted code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install trusted schema validator
         working-directory: trusted
+        run: python3 -m pip install -r requirements-dev.txt
+      - name: Generate and validate catalog using trusted code
+        working-directory: trusted
+        shell: bash
         run: |
-          python3 scripts/sort_catalog.py --path ../contribution/flavors.md
-          cp ../contribution/flavors.md flavors.md
+          # Do not follow contributor-controlled symlinks or overwrite personal tasting checkmarks.
+          [[ -d ../contribution/data && ! -L ../contribution/data ]]
+          for path in data/flavors.json data/flavors.csv flavors.md; do
+            [[ -f "../contribution/$path" && ! -L "../contribution/$path" ]]
+          done
+          if grep -Eq '^[[:space:]]*- \[[xX]\]' ../contribution/flavors.md; then
+            echo "Personal tasting checkmarks detected; refusing to regenerate."
+            exit 1
+          fi
+          cp data/flavors.json "$RUNNER_TEMP/catalog-baseline.json"
+          cp ../contribution/data/flavors.json data/flavors.json
+          python3 scripts/generate_catalog.py --baseline "$RUNNER_TEMP/catalog-baseline.json"
+          python3 scripts/generate_catalog.py --check --baseline "$RUNNER_TEMP/catalog-baseline.json"
           python3 scripts/sort_catalog.py --check
           python3 scripts/validate_catalog.py
-      - name: Commit only checklist changes
+          cp data/flavors.json ../contribution/data/flavors.json
+          cp data/flavors.csv ../contribution/data/flavors.csv
+          cp flavors.md ../contribution/flavors.md
+      - name: Commit only canonical and generated catalog changes
         working-directory: contribution
         run: |
-          if git diff --quiet -- flavors.md; then
-            echo "No checklist changes needed."
+          if git diff --quiet -- data/flavors.json data/flavors.csv flavors.md; then
+            echo "No catalog changes needed."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- flavors.md
-          git commit -m "Sort Oreo catalog"
+          git add -- data/flavors.json data/flavors.csv flavors.md
+          git commit -m "Regenerate Oreo catalog"
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"

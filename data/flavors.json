@@ -1,0 +1,2261 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "classic",
+      "title": "Classic & everyday flavors",
+      "description": "United States; both current and past releases. No guarantee of current availability.",
+      "references": [
+        {
+          "title": "OREO Classics",
+          "url": "https://www.oreo.com/collections/classics"
+        },
+        {
+          "title": "OREO Flavors",
+          "url": "https://www.oreo.com/collections/all?collection=Flavors"
+        },
+        {
+          "title": "Snack History",
+          "url": "https://www.snackhistory.com/oreo-flavors/"
+        }
+      ]
+    },
+    {
+      "id": "variations",
+      "title": "Cookie & filling variations",
+      "description": "Different cookie formats are included for collectors who want to count them separately.",
+      "references": [
+        {
+          "title": "OREO Classics",
+          "url": "https://www.oreo.com/collections/classics"
+        },
+        {
+          "title": "OREO Gluten Free",
+          "url": "https://www.oreo.com/collections/gluten-free"
+        },
+        {
+          "title": "OREO catalog",
+          "url": "https://www.oreo.com/collections/all"
+        },
+        {
+          "title": "Snack History",
+          "url": "https://www.snackhistory.com/oreo-flavors/"
+        }
+      ]
+    },
+    {
+      "id": "seasonal-limited",
+      "title": "Seasonal & limited editions",
+      "description": "U.S. releases, including discontinued flavors and returning favorites.",
+      "references": [
+        {
+          "title": "Glamour (2015 archive)",
+          "url": "https://www.glamour.com/story/special-oreos-flavors-limited-edition"
+        },
+        {
+          "title": "History Oasis",
+          "url": "https://www.historyoasis.com/post/discontinued-oreos"
+        },
+        {
+          "title": "Snack History",
+          "url": "https://www.snackhistory.com/oreo-flavors/"
+        },
+        {
+          "title": "OREO limited editions",
+          "url": "https://www.oreo.com/collections/limited-edition"
+        },
+        {
+          "title": "OREO varieties archive",
+          "url": "https://en.wikipedia.org/wiki/List_of_Oreo_varieties"
+        },
+        {
+          "title": "Salted Caramel Shortbread product",
+          "url": "https://www.oreo.com/products/salted-caramel-shortbread-creme-with-sugar-crystals-sandwich-cookies-family-size-2-pack"
+        },
+        {
+          "title": "2026 Twist, Lick, Vote release",
+          "url": "https://www.oreo.com/twist-lick-vote-press-release"
+        }
+      ]
+    },
+    {
+      "id": "collaborations",
+      "title": "Collaborations",
+      "description": "",
+      "references": [
+        {
+          "title": "Snack History",
+          "url": "https://www.snackhistory.com/oreo-flavors/"
+        },
+        {
+          "title": "Glamour archive",
+          "url": "https://www.glamour.com/story/special-oreos-flavors-limited-edition"
+        },
+        {
+          "title": "2016–2017 history",
+          "url": "https://www.historyoasis.com/post/discontinued-oreos"
+        },
+        {
+          "title": "Post Malone announcement",
+          "url": "https://www.prnewswire.com/news-releases/oreo-and-post-malone-team-up-to-bring-fans-what-posty-calls-the-best-oreo-ever-302357500.html"
+        },
+        {
+          "title": "Selena Gomez announcement",
+          "url": "https://www.prnewswire.com/news-releases/the-oreo-brand-and-global-artist-selena-gomez-dream-up-an-iconic-new-oreo-cookie-by-selena-for-selenators-302459696.html"
+        },
+        {
+          "title": "OREO BTS",
+          "url": "https://www.oreo.com/products/bts-brown-sugar-pancake"
+        }
+      ]
+    },
+    {
+      "id": "international",
+      "title": "International & regional flavors",
+      "description": "Additional regional releases are welcome.",
+      "references": [
+        {
+          "title": "Chicago Sun-Times (China launches)",
+          "url": "https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi"
+        }
+      ]
+    }
+  ],
+  "flavors": [
+    {
+      "id": "oreo-original-us",
+      "name": "Original",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-golden-us",
+      "name": "Golden",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-birthday-cake-us",
+      "name": "Birthday Cake",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-chocolate-creme-us",
+      "name": "Chocolate Creme",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-dark-chocolate-us",
+      "name": "Dark Chocolate",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-java-chip-us",
+      "name": "Java Chip",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-lemon-us",
+      "name": "Lemon",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-mint-us",
+      "name": "Mint",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-peanut-butter-us",
+      "name": "Peanut Butter",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-toffee-crunch-us",
+      "name": "Toffee Crunch",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-chocolate-hazelnut-chocolate-wafers-us",
+      "name": "Chocolate Hazelnut (Chocolate wafers)",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2021,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.brandeating.com/2021/01/new-oreo-chocolate-hazelnut-and-java-chip-cookies-land-on-store-shelves.html?hl=en"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chocolate-peanut-butter-pie-us",
+      "name": "Chocolate Peanut Butter Pie",
+      "category": "classic",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.brandeating.com/2018/06/new-chocolate-peanut-butter-pie-oreos-and-pistachio-oreo-thins-arrive.html?hl=en&version=v1"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-double-stuf-us",
+      "name": "Double Stuf",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-mega-stuf-us",
+      "name": "Mega Stuf",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-the-most-stuf-us",
+      "name": "The Most Stuf",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-mini-original-us",
+      "name": "Mini Original",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-thins-original-us",
+      "name": "Thins Original",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-thins-golden-us",
+      "name": "Thins Golden",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-thins-mint-us",
+      "name": "Thins Mint",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-thins-chocolate-ganache-us",
+      "name": "Thins Chocolate Ganache",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-gluten-free-original-us",
+      "name": "Gluten Free Original",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-gluten-free-double-stuf-us",
+      "name": "Gluten Free Double Stuf",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-gluten-free-golden-us",
+      "name": "Gluten Free Golden",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-gluten-free-lemon-us",
+      "name": "Gluten Free Lemon",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-gluten-free-mint-us",
+      "name": "Gluten Free Mint",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-zero-sugar-us",
+      "name": "Zero Sugar",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-the-most-oreo-oreo-us",
+      "name": "The Most Oreo Oreo",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2023,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-lemon-us",
+      "name": "Thins Lemon",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.oreo.com/collections/all?collection=Fudge+Covered&collection=Thins&productType=Cookies"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-mini-peanut-butter-us",
+      "name": "Mini Peanut Butter",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-mini-chocolate-creme-us",
+      "name": "Mini Chocolate Creme",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": "Mini chocolate wafers",
+      "filling": "Chocolate creme",
+      "collaboration": null,
+      "references": [
+        {
+          "title": "OREO official product listing",
+          "url": "https://www.oreo.com/products/minis-chocolate-creme-chocolate-sandwich-cookies"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-irish-creme-thins-us",
+      "name": "Irish Creme Thins",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-loaded-us",
+      "name": "Loaded",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-salted-caramel-us",
+      "name": "Thins Salted Caramel",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/2017/06/06/spotted-on-shelves-salted-caramel-and-coconut-oreo-thins/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-coconut-us",
+      "name": "Thins Coconut",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/2017/06/14/review-coconut-oreo-thins/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-extra-stuf-us",
+      "name": "Thins Extra Stuf",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.oreo.com/products/oreo-thins-extra-stuf-chocolate-sandwich-cookies?Size=1+Pack"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-pistachio-us",
+      "name": "Thins Pistachio",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.tastingtable.com/695300/new-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-tiramisu-us",
+      "name": "Thins Tiramisu",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.bakingbusiness.com/articles/60995-oreo-introduces-two-new-flavors"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-thins-latte-us",
+      "name": "Thins Latte",
+      "category": "variations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2019,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.brandeating.com/2022/03/new-mocha-caramel-latte-oreos-arriving-april-2022.html?hl=en"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-apple-cider-donut-us",
+      "name": "Apple Cider Donut",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2021,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-apple-pie-a-la-mode-us",
+      "name": "Apple Pie à la Mode",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-banana-pudding-us",
+      "name": "Banana Pudding",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-banana-split-us",
+      "name": "Banana Split",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2013,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-black-white-us",
+      "name": "Black & White",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-blackout-cake-us",
+      "name": "Blackout Cake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2023,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-blueberry-pie-us",
+      "name": "Blueberry Pie",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-brookie-o-us",
+      "name": "Brookie-O",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2021,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-brownie-batter-us",
+      "name": "Brownie Batter",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-candy-corn-us",
+      "name": "Candy Corn",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2012,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-caramel-apple-us",
+      "name": "Caramel Apple",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-caramel-coconut-us",
+      "name": "Caramel Coconut",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2020,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wral.com/archive/18868726/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-carrot-cake-us",
+      "name": "Carrot Cake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2019,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-cherry-blossom-matcha-thins-us",
+      "name": "Cherry Blossom Matcha Thins",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.brandeating.com/2025/05/oreo-giving-away-1000-packages-of-cherry-blossom-matcha-oreo-thins.html"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-cherry-cola-us",
+      "name": "Cherry Cola",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chicken-waffles-us",
+      "name": "Chicken & Waffles",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-choco-chip-us",
+      "name": "Choco Chip",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chocolate-confetti-cake-us",
+      "name": "Chocolate Confetti Cake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2022,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.mondelezinternational.com/news/oreo-celebrates-110th-birthday/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chocolate-covered-pretzel-us",
+      "name": "Chocolate Covered Pretzel",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-chocolate-hazelnut-golden-wafers-us",
+      "name": "Chocolate Hazelnut (Golden wafers)",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chocolate-marshmallow-us",
+      "name": "Chocolate Marshmallow",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2020,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wral.com/archive/18868726/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-chocolate-strawberry-us",
+      "name": "Chocolate Strawberry",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-churro-us",
+      "name": "Churro",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-cinnamon-bun-us",
+      "name": "Cinnamon Bun",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-cookie-butter-us",
+      "name": "Cookie Butter",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-cookie-dough-us",
+      "name": "Cookie Dough",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-cookies-creme-us",
+      "name": "Cookies & Creme",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-cotton-candy-us",
+      "name": "Cotton Candy",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-deep-fried-us",
+      "name": "Deep Fried",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-dirt-cake-us",
+      "name": "Dirt Cake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-filled-cupcake-us",
+      "name": "Filled Cupcake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-firework-us",
+      "name": "Firework",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-frosted-sprinkle-us",
+      "name": "Frosted Sprinkle",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "Walmart product listing",
+          "url": "https://www.walmart.com/ip/20798009037"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-fruit-punch-us",
+      "name": "Fruit Punch",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-fruity-crisp-us",
+      "name": "Fruity Crisp",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-gingerbread-us",
+      "name": "Gingerbread",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2012,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-hot-spicy-cinnamon-us",
+      "name": "Hot & Spicy Cinnamon",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.snackandbakery.com/articles/91016-oreo-chocolate-hazelnut-and-spicy-hot-cinnamon-flavors"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-hot-cocoa-us",
+      "name": "Hot Cocoa",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/2017/10/31/review-limited-edition-hot-cocoa-oreo-cookies/?noamp=mobile"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-jelly-donut-us",
+      "name": "Jelly Donut",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-kettle-corn-us",
+      "name": "Kettle Corn",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-key-lime-pie-us",
+      "name": "Key Lime Pie",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-lemon-twist-chocolate-us",
+      "name": "Lemon Twist Chocolate",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-limeade-us",
+      "name": "Limeade",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-maple-creme-us",
+      "name": "Maple Creme",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2019,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-marshmallow-crispy-us",
+      "name": "Marshmallow Crispy",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-marshmallow-moon-us",
+      "name": "Marshmallow Moon",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2019,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/2019/06/20/marshmallow-moon-oreo-cookies-review/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-mississippi-mud-pie-us",
+      "name": "Mississippi Mud Pie",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-mocha-caramel-latte-us",
+      "name": "Mocha Caramel Latte",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2022,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wrtv.com/news/oreo-release-mocha-caramel-latte-cookies/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-mystery-fruity-pebbles-us",
+      "name": "Mystery (Fruity Pebbles)",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-neapolitan-us",
+      "name": "Neapolitan",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-peanut-butter-jelly-us",
+      "name": "Peanut Butter & Jelly",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-peppermint-candy-cane-us",
+      "name": "Peppermint / Candy Cane",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2012,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-peppermint-bark-us",
+      "name": "Peppermint Bark",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.snackandbakery.com/articles/92269-oreo-peppermint-bark-cookies"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-pina-colada-thins-us",
+      "name": "Piña Colada Thins",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.confectionerynews.com/Article/2017/12/20/Pina-Colada-Oreos-Three-new-flavors-coming-to-the-US/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-pumpkin-spice-us",
+      "name": "Pumpkin Spice",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-red-velvet-us",
+      "name": "Red Velvet",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-rocky-road-trip-us",
+      "name": "Rocky Road Trip",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.taquitos.net/cookies/Rocky-Road-Trip-Oreo"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-root-beer-float-us",
+      "name": "Root Beer Float",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-s-mores-us",
+      "name": "S'mores",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-salted-caramel-brownie-us",
+      "name": "Salted Caramel Brownie",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2021,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wilx.com/2021/07/09/oreo-leaps-into-fall-announcing-two-limited-edition-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-salted-caramel-shortbread-golden-wafers-us",
+      "name": "Salted Caramel Shortbread (Golden wafers)",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-snickerdoodle-us",
+      "name": "Snickerdoodle",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2022,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-space-dunk-us",
+      "name": "Space Dunk",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-strawberries-creme-us",
+      "name": "Strawberries & Creme",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2013,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-strawberry-frosted-donut-us",
+      "name": "Strawberry Frosted Donut",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2021,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.perfumerflavorist.com/flavor/sweet-applications/news/21875245/oreo-to-release-limited-edition-strawberry-frosted-donut-flavor"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-strawberry-shortcake-us",
+      "name": "Strawberry Shortcake",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-tiramisu-us",
+      "name": "Tiramisu",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2020,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.wrtv.com/news/tiramisu-oreos-are-now-in-stores-limited-time/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-toasted-coconut-us",
+      "name": "Toasted Coconut",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2015,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-waffles-syrup-us",
+      "name": "Waffles & Syrup",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.cityscenecolumbus.com/arts-and-entertainment/scene-online/oreo-flavors-you-definitely-forgot-existed/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-watermelon-us",
+      "name": "Watermelon",
+      "category": "seasonal-limited",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2013,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-baskin-robbins-mint-chocolate-chip-us",
+      "name": "Baskin-Robbins Mint Chocolate Chip",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2019,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.taquitos.net/cookies/Baskin-Robbins-Mint-Chocolate-Chip-Oreo"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-bts-brown-sugar-pancake-us",
+      "name": "BTS (Brown Sugar Pancake)",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-coca-cola-us",
+      "name": "Coca-Cola",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-dq-blizzard-us",
+      "name": "DQ Blizzard",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-dunkin-donuts-mocha-us",
+      "name": "Dunkin' Donuts Mocha",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-good-humor-strawberry-shortcake-us",
+      "name": "Good Humor Strawberry Shortcake",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.taquitos.net/cookies/Oreo-Good-Humor-Strawberry-Shortcake"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-marvel-stuf-of-doom-toasted-marshmallow-us",
+      "name": "Marvel Stuf of Doom (Toasted Marshmallow)",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2026,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.prnewswire.com/news-releases/introducing-the-marvel-oreo-stuf-of-doom-cookies-the-culmination-of-marvel-and-the-oreo-brands-iconic-collaboration-302692099.html"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-peeps-us",
+      "name": "Peeps",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2017,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.theimpulsivebuy.com/wordpress/oreo-cookie-flavor-list/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-post-malone-salted-caramel-shortbread-us",
+      "name": "Post Malone (Salted Caramel & Shortbread)",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-reese-s-peanut-butter-cup-us",
+      "name": "Reese's Peanut Butter Cup",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2014,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-reese-s-peanut-buttery-creme-cookie-crumbs-us",
+      "name": "Reese's Peanut Buttery Creme (Cookie Crumbs)",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://hershey.gcs-web.com/news-releases/news-release-details/reeses-and-oreor-brands-announce-iconic-collaboration-finally"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-selena-gomez-horchata-inspired-us",
+      "name": "Selena Gomez (Horchata-inspired)",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2025,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-sour-patch-kids-us",
+      "name": "Sour Patch Kids",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2024,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.eatthis.com/most-unique-oreo-flavors/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-swedish-fish-us",
+      "name": "Swedish Fish",
+      "category": "collaborations",
+      "country": "US",
+      "market": "United States",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-blueberry-ice-cream-id",
+      "name": "Blueberry Ice Cream",
+      "category": "international",
+      "country": "ID",
+      "market": "Indonesia",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.blibli.com/p/oreo-biskuit-blueberry-ice-cream-regular-105-g/is--MOZ-48817-00462-00001"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-cadbury-chocolate-coated-original-au",
+      "name": "Cadbury Chocolate Coated Original",
+      "category": "international",
+      "country": "AU",
+      "market": "Australia",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.oreo.com.au/popular-cookies/oreo-dunked-in-cadbury-chocolate-original-6-pack-197g"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-dark-white-chocolate-id",
+      "name": "Dark & White Chocolate",
+      "category": "international",
+      "country": "ID",
+      "market": "Indonesia",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.blibli.com/p/oreo-biskuit-dark-white-chocolate-regular-105-g/is--MOZ-48817-00464-00001"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-double-stuf-mint-au",
+      "name": "Double Stuf Mint",
+      "category": "international",
+      "country": "AU",
+      "market": "Australia",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.oreo.com.au/popular-cookies/oreo-double-stuff-mint-136g"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-hot-chicken-wing-cn",
+      "name": "Hot Chicken Wing",
+      "category": "international",
+      "country": "CN",
+      "market": "China",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    },
+    {
+      "id": "oreo-strawberry-creme-id",
+      "name": "Strawberry Creme",
+      "category": "international",
+      "country": "ID",
+      "market": "Indonesia",
+      "release_year": null,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://www.snack-central.com/id-en/brands/oreo/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-uji-matcha-jp",
+      "name": "Uji Matcha",
+      "category": "international",
+      "country": "JP",
+      "market": "Japan",
+      "release_year": 2016,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [
+        {
+          "title": "source",
+          "url": "https://soranews24.com/2016/03/28/we-try-the-new-full-sized-matcha-oreo-cookies-from-japan/"
+        }
+      ],
+      "reference_scope": "entry"
+    },
+    {
+      "id": "oreo-wasabi-cn",
+      "name": "Wasabi",
+      "category": "international",
+      "country": "CN",
+      "market": "China",
+      "release_year": 2018,
+      "status": "unknown",
+      "cookie": null,
+      "filling": null,
+      "collaboration": null,
+      "references": [],
+      "reference_scope": "legacy-category"
+    }
+  ]
+}

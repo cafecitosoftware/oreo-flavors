@@ -1,5 +1,7 @@
 # 🍪 Oreo Flavor Checklist
 
+<!-- Generated from data/flavors.json. Edit the JSON for upstream contributions. -->
+
 Check off each variety you have tasted in your own fork. All boxes are deliberately unchecked in the upstream repository.
 
 Edit this Markdown file, change `- [ ]` to `- [x]` beside a flavor, and commit your changes. You can keep optional dates, ratings and notes in [tasting-notes.md](tasting-notes.md).
@@ -49,6 +51,8 @@ Different cookie formats are included for collectors who want to count them sepa
   Source: [source](https://www.oreo.com/collections/all?collection=Fudge+Covered&collection=Thins&productType=Cookies)
 - [ ] Mini Peanut Butter — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
+- [ ] Mini Chocolate Creme
+  Source: [OREO official product listing](https://www.oreo.com/products/minis-chocolate-creme-chocolate-sandwich-cookies)
 - [ ] Irish Creme Thins — 2025
   Source: [source](https://www.mondelezinternational.com/news/oreo-unveils-new-flavor-innovations-to-kickstart-2025/)
 - [ ] Loaded — 2025

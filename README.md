@@ -40,6 +40,18 @@ From the original cookie to limited-edition Oreos and unusual international flav
 
 The catalog is not exhaustive or a guarantee of current store availability. The master list intentionally starts with all boxes unchecked.
 
+## 📊 Download the catalog
+
+The [canonical JSON catalog](data/flavors.json) is the single source of truth. The Markdown checklist and CSV are generated from it for collectors and developers.
+
+| Format | Use |
+| :--- | :--- |
+| [Markdown checklist](flavors.md) | Track your tastings in a GitHub fork |
+| [JSON catalog](data/flavors.json) | Build apps, filters, and integrations |
+| [CSV dataset](data/flavors.csv) | Open in spreadsheets or import into analytics tools |
+
+Download a file using its GitHub **Raw** or download button. See the [data dictionary](docs/data-dictionary.md) and [JSON schema](data/flavors.schema.json) for stable IDs, documented release years, unknown values, and source attribution. The public catalog never includes personal tasting progress.
+
 ## ✅ Start your personal tasting collection
 
 Start your own Oreo tasting challenge by tracking the flavors you have tried. You only need a GitHub account — no app, installation, database, or subscription.
@@ -75,7 +87,7 @@ These are sample checkmarks only; the [master checklist](flavors.md) remains unc
 
 ### Keep your fork fresh
 
-When the community adds new releases, open your fork and choose **Sync fork → Update branch**. If GitHub reports a conflict, keep your existing checkmarks and add the new entries unchecked. Never discard your personal commits just to synchronize. You can also copy new entries manually from the upstream checklist.
+When the community adds new releases, open your fork and choose **Sync fork → Update branch**. If GitHub reports a conflict, keep your existing checkmarks and add the new entries unchecked. Never discard your personal commits just to synchronize. You can also copy new entries manually from the upstream checklist. Do not run the catalog generator on a fork with personal checkmarks; use a clean contribution branch.
 
 ## 💬 Join the collector community
 
@@ -98,6 +110,20 @@ Please search for duplicates and provide a credible source, such as a product pa
 
 Read our [community code of conduct](CODE_OF_CONDUCT.md) before contributing.
 
+### Add a new flavor
+
+No programming required: use the **[new flavor issue form](https://github.com/cafecitosoftware/oreo-flavors/issues/new?template=new-flavor.yml)** with the name, market, and a credible source.
+
+For a pull request, edit [data/flavors.json](data/flavors.json) rather than the generated Markdown. Run:
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 scripts/generate_catalog.py
+python3 scripts/generate_catalog.py --check
+```
+
+See the [step-by-step contribution guide](CONTRIBUTING.md#submit-a-pull-request) for an example flavor record, testing commands, and evidence requirements.
+
 ## ⭐ Star this repository
 
 If you enjoy the checklist, click the **Star** button at the top of the [repository](https://github.com/cafecitosoftware/oreo-flavors).
@@ -114,7 +140,11 @@ There is no cost and no commitment. A star is a simple way to support the projec
 
 | File | Purpose |
 | :--- | :--- |
-| [flavors.md](flavors.md) | The master flavor checklist |
+| [data/flavors.json](data/flavors.json) | Canonical machine-readable catalog |
+| [data/flavors.schema.json](data/flavors.schema.json) | JSON schema |
+| [data/flavors.csv](data/flavors.csv) | Generated CSV export |
+| [flavors.md](flavors.md) | Generated master flavor checklist |
+| [docs/data-dictionary.md](docs/data-dictionary.md) | Field definitions and evidence rules |
 | [tasting-notes.md](tasting-notes.md) | Optional personal tasting journal |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to suggest or add varieties |
 | [DISCUSSIONS.md](DISCUSSIONS.md) | Collector community, conversation, and moderation guide |

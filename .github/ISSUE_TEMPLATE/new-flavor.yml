@@ -47,13 +47,11 @@ body:
   - type: dropdown
     id: release-status
     attributes:
-      label: Release status
-      description: Select Unknown if you cannot verify current availability.
+      label: Availability status
+      description: Select Unknown if you cannot verify current availability. Limited-edition and seasonal details belong in the category or evidence.
       options:
-        - Current release
-        - Limited edition
-        - Seasonal or returning release
-        - Discontinued
+        - Available (confirmed)
+        - Discontinued (confirmed)
         - Unknown
     validations:
       required: true
