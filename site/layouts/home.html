@@ -118,7 +118,8 @@
             <option value="all">All flavors</option>
             <option value="recorded">With journal entries</option>
             <option value="favorites">Would buy again</option>
-            <option value="top-rated">Rated 4–5 stars</option>
+            <option value="liked">Thumbs up</option>
+            <option value="disliked">Thumbs down</option>
           </select>
         </div>
         <p class="filter-help">Release years refer to documented releases or rereleases, not current stock. Availability is shown only as recorded in the catalog.</p>
@@ -196,19 +197,16 @@
   <dialog id="journal-dialog" aria-labelledby="journal-title" aria-describedby="journal-help">
     <form id="journal-form">
       <h2 id="journal-title">Tasting notes</h2>
-      <p id="journal-help">All fields are optional. Notes are private to this browser. Saving does not change your checkmark.</p>
+      <p id="journal-help">All fields are optional. Ratings and notes are private to this browser. Saving does not change your checkmark.</p>
       <div class="journal-fields">
-        <div>
-          <label for="journal-rating">Rating</label>
-          <select id="journal-rating" autofocus>
-            <option value="">Not rated</option>
-            <option value="1">★☆☆☆☆ — 1 / 5</option>
-            <option value="2">★★☆☆☆ — 2 / 5</option>
-            <option value="3">★★★☆☆ — 3 / 5</option>
-            <option value="4">★★★★☆ — 4 / 5</option>
-            <option value="5">★★★★★ — 5 / 5</option>
-          </select>
-        </div>
+        <fieldset id="journal-rating" class="journal-rating-field">
+          <legend>Your rating</legend>
+          <div class="rating-options">
+            <label class="rating-option"><input type="radio" name="journal-rating" id="rating-none" value="" checked autofocus><span>Not rated</span></label>
+            <label class="rating-option"><input type="radio" name="journal-rating" id="rating-up" value="up"><span>👍 Thumbs up</span></label>
+            <label class="rating-option"><input type="radio" name="journal-rating" id="rating-down" value="down"><span>👎 Thumbs down</span></label>
+          </div>
+        </fieldset>
         <div>
           <label for="journal-date">Tasting date</label>
           <input id="journal-date" type="date" max="9999-12-31">
