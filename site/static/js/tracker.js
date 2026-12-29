@@ -63,7 +63,7 @@
   function validRecord(record) {
     return record && typeof record === "object" && !Array.isArray(record) &&
       Object.keys(record).length === 4 &&
-      (record.rating === null || (Number.isInteger(record.rating) && record.rating >= 1 && record.rating <= 5)) &&
+      [null, "up", "down"].includes(record.rating) &&
       validDate(record.date) &&
       typeof record.notes === "string" && record.notes.length <= MAX_NOTES &&
       ["", "yes", "no", "unsure"].includes(record.buyAgain) &&
@@ -261,7 +261,8 @@
       const journalMatch = journalFilter.value === "all" ||
         (journalFilter.value === "recorded" && !!record) ||
         (journalFilter.value === "favorites" && record && record.buyAgain === "yes") ||
-        (journalFilter.value === "top-rated" && record && record.rating >= 4);
+        (journalFilter.value === "liked" && record && record.rating === "up") ||
+        (journalFilter.value === "disliked" && record && record.rating === "down");
       const matches = journalMatch && normalized(row.dataset.search).includes(query) &&
         (category.value === "all" || row.dataset.category === category.value) &&
         (country.value === "all" || row.dataset.country === country.value) &&
@@ -300,7 +301,7 @@
       const name = row.querySelector(".flavor-info strong").textContent;
       const parts = [];
       if (record) {
-        if (record.rating !== null) parts.push(record.rating + "/5 stars");
+        if (record.rating !== null) parts.push(record.rating === "up" ? "👍 Thumbs up" : "👎 Thumbs down");
         if (record.date) parts.push(record.date);
         if (record.buyAgain) parts.push({yes: "Would buy again", no: "Would not buy again", unsure: "Maybe buy again"}[record.buyAgain]);
         if (record.notes.trim()) parts.push("Notes saved");
@@ -316,7 +317,9 @@
     editingRow = row;
     const record = journal.get(row.dataset.flavorId);
     journalTitle.textContent = "Tasting notes: " + row.querySelector(".flavor-info strong").textContent;
-    journalRating.value = record && record.rating !== null ? String(record.rating) : "";
+    journalRating.querySelectorAll("input").forEach(function (option) {
+      option.checked = option.value === (record && record.rating !== null ? record.rating : "");
+    });
     journalDate.value = record ? record.date : "";
     journalBuy.value = record ? record.buyAgain : "";
     journalNotes.value = record ? record.notes : "";
@@ -343,7 +346,7 @@
     event.preventDefault();
     if (!editingRow) return;
     const id = editingRow.dataset.flavorId;
-    const record = {rating: journalRating.value === "" ? null : Number(journalRating.value),
+    const record = {rating: journalRating.querySelector("input:checked").value || null,
       date: journalDate.value, notes: journalNotes.value.trim(), buyAgain: journalBuy.value};
     if (!validRecord(record)) {
       journalError.textContent = "Enter at least one valid field, or use Delete entry to remove saved notes.";
