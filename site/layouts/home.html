@@ -46,6 +46,13 @@
           </div>
           <progress id="progress" value="0" max="{{ $total }}" aria-label="Flavor collection progress"></progress>
           <p id="progress-label" aria-live="polite">Your next cookie awaits.</p>
+          <div id="backup-controls" class="backup-controls" hidden>
+            <button id="export-progress" class="text-button" type="button">Export progress</button>
+            <button id="import-progress" class="text-button" type="button">Import progress</button>
+            <input id="progress-file" type="file" accept=".json,application/json" hidden>
+            <p class="backup-help">Back up your checkmarks or merge a backup from another browser.</p>
+            <p id="backup-status" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
       <img class="hero-image" src="{{ "images/social-preview.jpg" | relURL }}" width="1280" height="640" alt="Playful chocolate sandwich cookie mascots with a coffee cup and a tasting checklist.">
