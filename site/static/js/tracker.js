@@ -151,8 +151,62 @@
     return {count: count, total: total, percentage: total ? Math.round(count * 100 / total) : 0};
   }
 
+  const achievementSection = document.querySelector("#achievements");
+  const achievementCards = Array.from(achievementSection.querySelectorAll("[data-achievement]"));
+  const achievementDialog = document.querySelector("#achievement-dialog");
+  const achievementMarkdown = document.querySelector("#achievement-markdown");
+  const achievementStatus = document.querySelector("#achievement-share-status");
+  const achievementPreview = document.querySelector("#achievement-badge-preview");
+
+  function updateAchievements(count) {
+    const markets = new Set(rows.filter(function (row) {
+      return tried.has(row.dataset.flavorId) && row.dataset.marketVerified === "true" &&
+        /^[A-Z]{2}$/.test(row.dataset.country);
+    }).map(function (row) { return row.dataset.country; }));
+    let unlocked = 0;
+    achievementCards.forEach(function (card) {
+      const goal = Number(card.dataset.goal);
+      const value = card.dataset.unit === "markets" ? markets.size : count;
+      const earned = value >= goal;
+      if (earned) unlocked++;
+      card.dataset.unlocked = String(earned);
+      card.querySelector(".achievement-state").textContent = earned ? "Unlocked" : "In progress";
+      card.querySelector("progress").value = Math.min(value, goal);
+      card.querySelector(".achievement-progress").textContent = Math.min(value, goal) + " / " + goal + " " + card.dataset.unit;
+      card.querySelector(".achievement-share").disabled = !earned;
+    });
+    document.querySelector("#achievement-count").textContent = unlocked + " of " + achievementCards.length + " unlocked";
+  }
+
+  achievementCards.forEach(function (card) {
+    const button = card.querySelector(".achievement-share");
+    button.addEventListener("click", function () {
+      if (card.dataset.unlocked !== "true") return;
+      const title = card.querySelector("h3").textContent;
+      achievementPreview.src = button.dataset.badgePreview;
+      achievementPreview.alt = "Oreo collector: " + title;
+      achievementMarkdown.value = "[![Oreo collector: " + title + "](" + button.dataset.badgeUrl + ")](" + trackerUrl + ")";
+      achievementStatus.textContent = "";
+      achievementDialog.showModal();
+    });
+  });
+  document.querySelector("#close-achievement").addEventListener("click", function () { achievementDialog.close(); });
+  document.querySelector("#copy-achievement").addEventListener("click", async function () {
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(achievementMarkdown.value);
+      achievementStatus.textContent = "Badge Markdown copied.";
+    } catch (error) {
+      achievementMarkdown.focus();
+      achievementMarkdown.select();
+      achievementStatus.textContent = "Copy the selected Markdown using your browser's copy command.";
+    }
+  });
+  achievementSection.hidden = false;
+
   function updateProgress() {
     const {count, total, percentage} = collectionStatistics();
+    updateAchievements(count);
     printRows.forEach(function (row) {
       row.dataset.checked = String(tried.has(row.dataset.printId));
     });
