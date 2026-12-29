@@ -7,11 +7,22 @@
   const MAX_BACKUP_BYTES = 1024 * 1024;
   const VALID_ID = /^oreo-[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const rows = Array.from(document.querySelectorAll("[data-flavor-id]"));
-  const groups = Array.from(document.querySelectorAll(".collection"));
+  const categoryGroups = Array.from(document.querySelectorAll("#category-view .collection"));
+  const categoryView = document.querySelector("#category-view");
+  const historyView = document.querySelector("#history-view");
+  const categoryLists = new Map(categoryGroups.map(function (group) {
+    return [group.dataset.category, group.querySelector(".flavor-list")];
+  }));
+  const yearLists = new Map();
+  let groups = categoryGroups;
   const controls = document.querySelector("#controls");
   const search = document.querySelector("#search");
   const category = document.querySelector("#category");
   const status = document.querySelector("#tasting-filter");
+  const country = document.querySelector("#country");
+  const releaseYear = document.querySelector("#release-year");
+  const availability = document.querySelector("#availability");
+  const catalogView = document.querySelector("#catalog-view");
   const resetFilters = document.querySelector("#reset-filters");
   const resetProgress = document.querySelector("#reset-progress");
   const storageNotice = document.querySelector("#storage-notice");
@@ -108,6 +119,65 @@
     return text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
+  function yearOrder(a, b) {
+    if (a === b) return 0;
+    if (a === "unknown") return 1;
+    if (b === "unknown") return -1;
+    return Number(b) - Number(a);
+  }
+
+  function setupDiscovery() {
+    const countries = Array.from(new Set(rows.map(function (row) { return row.dataset.country; })));
+    const years = Array.from(new Set(rows.map(function (row) { return row.dataset.year; }))).sort(yearOrder);
+    let regions;
+    try {
+      regions = new Intl.DisplayNames(["en"], {type: "region"});
+    } catch (error) {
+      regions = null;
+    }
+    const countryOptions = countries.map(function (code) {
+      return {code: code, label: code === "unknown" ? "Unknown / regional" : (regions ? regions.of(code) : code)};
+    }).sort(function (a, b) {
+      if (a.code === "unknown") return 1;
+      if (b.code === "unknown") return -1;
+      return a.label.localeCompare(b.label);
+    });
+    countryOptions.forEach(function (item) { country.add(new Option(item.label, item.code)); });
+    years.forEach(function (year) {
+      const title = year === "unknown" ? "Year unknown" : year;
+      releaseYear.add(new Option(title, year));
+      const group = document.createElement("section");
+      group.className = "collection";
+      group.dataset.historyYear = year;
+      group.setAttribute("aria-labelledby", "history-" + year);
+      const heading = document.createElement("div");
+      heading.className = "collection-heading";
+      const name = document.createElement("h3");
+      name.id = "history-" + year;
+      name.textContent = title;
+      const count = document.createElement("span");
+      count.className = "collection-count";
+      heading.append(name, count);
+      const list = document.createElement("ul");
+      list.className = "flavor-list";
+      group.append(heading, list);
+      historyView.append(group);
+      yearLists.set(year, list);
+    });
+  }
+
+  function updateView() {
+    const byYear = catalogView.value === "year";
+    rows.forEach(function (row) {
+      const list = byYear ? yearLists.get(row.dataset.year) : categoryLists.get(row.dataset.category);
+      list.append(row);
+    });
+    categoryView.hidden = byYear;
+    historyView.hidden = !byYear;
+    groups = byYear ? Array.from(historyView.querySelectorAll(".collection")) : categoryGroups;
+    applyFilters();
+  }
+
   function applyFilters() {
     const query = normalized(search.value);
     let visible = 0;
@@ -115,6 +185,9 @@
       const isTried = tried.has(row.dataset.flavorId);
       const matches = normalized(row.dataset.search).includes(query) &&
         (category.value === "all" || row.dataset.category === category.value) &&
+        (country.value === "all" || row.dataset.country === country.value) &&
+        (releaseYear.value === "all" || row.dataset.year === releaseYear.value) &&
+        (availability.value === "all" || row.dataset.availability === availability.value) &&
         (status.value === "all" || (status.value === "tried" ? isTried : !isTried));
       row.hidden = !matches;
       if (matches) visible++;
@@ -127,7 +200,9 @@
     });
     resultsCount.textContent = visible + " of " + rows.length + " flavors";
     empty.hidden = visible !== 0;
-    resetFilters.hidden = query === "" && category.value === "all" && status.value === "all";
+    resetFilters.hidden = query === "" && [category, country, releaseYear, availability, status].every(function (filter) {
+      return filter.value === "all";
+    }) && catalogView.value === "collection";
   }
 
   function syncCheckboxes() {
@@ -139,6 +214,7 @@
     });
   }
 
+  setupDiscovery();
   restore();
   syncCheckboxes();
   rows.forEach(function (row) {
@@ -147,20 +223,41 @@
       if (checkbox.checked) tried.add(row.dataset.flavorId);
       else tried.delete(row.dataset.flavorId);
       row.dataset.tried = String(checkbox.checked);
+      // Keep nearby flavors in view and move keyboard focus without scrolling
+      // to the filters when a checked/unchecked row disappears.
+      const visible = Array.from(document.querySelectorAll("[data-flavor-id]")).filter(function (entry) {
+        return !entry.hidden;
+      });
+      const index = visible.indexOf(row);
+      const next = visible[index + 1];
+      const previous = visible[index - 1];
+      const anchor = next && next.getBoundingClientRect().top < window.innerHeight ? next : (previous || next);
+      const before = anchor ? anchor.getBoundingClientRect().top : 0;
       save();
       updateProgress();
       applyFilters();
-      if (row.hidden) status.focus();
+      if (row.hidden) {
+        if (anchor && !anchor.hidden) {
+          anchor.querySelector(".taste-checkbox").focus({preventScroll: true});
+          window.scrollBy({top: anchor.getBoundingClientRect().top - before, behavior: "instant"});
+        } else {
+          status.focus({preventScroll: true});
+        }
+      }
     });
   });
   search.addEventListener("input", applyFilters);
   category.addEventListener("change", applyFilters);
   status.addEventListener("change", applyFilters);
+  country.addEventListener("change", applyFilters);
+  releaseYear.addEventListener("change", applyFilters);
+  availability.addEventListener("change", applyFilters);
+  catalogView.addEventListener("change", updateView);
   resetFilters.addEventListener("click", function () {
     search.value = "";
-    category.value = "all";
-    status.value = "all";
-    applyFilters();
+    [category, country, releaseYear, availability, status].forEach(function (filter) { filter.value = "all"; });
+    catalogView.value = "collection";
+    updateView();
     search.focus();
   });
   resetProgress.addEventListener("click", function () {
