@@ -10,6 +10,10 @@ The reviewed snapshot contains 130 factual flavor/market records across five col
 
 For later releases, review new or changed entries and source terms before confirming the publishing workflow. Don't include full source text, protected images, unlicensed bulk copies or private data. Leave uncertain dates and availability unknown.
 
+## Published version 1
+
+The initial public release is version 1, sourced from commit `44eedcaab5fe8494111380be21de4324355d05f1`. All nine listed files were downloaded anonymously and compared byte-for-byte to that prepared snapshot, including its version manifest. Kaggle's aggregate ZIP endpoint returned HTTP 404 even while the version was Ready; the publishing workflow now supports individual-file verification as a fallback. The existing release was not recreated.
+
 ## Prepare locally
 
 From a clean committed checkout:
@@ -23,7 +27,7 @@ The directory must not exist. The script validates the canonical JSON and genera
 
 ## Publish a version
 
-The intended dataset is `bertcafecito/oreo-flavors`. The initial publication is explicitly approved and bound to the SHA-256 of the reviewed catalog in the initial-publication manifest. Merging that manifest to main triggers **one initial public create**. Do not modify the manifest to publish new versions.
+The public dataset is [Oreo Flavors Around the World](https://www.kaggle.com/datasets/bertcafecito/oreo-flavors). The initial publication is explicitly approved and bound to the SHA-256 of the reviewed catalog in the initial-publication manifest. Merging that manifest to main triggers **one initial public create**. Do not modify the manifest to publish new versions.
 
 Configure the Kaggle API token as the GitHub Actions repository secret `KAGGLE_API_TOKEN` (never put the token in a file or commit). Only the trusted main publishing job receives it.
 
@@ -32,7 +36,7 @@ For future releases:
 1. Review changes and source attribution, merge the catalog changes into main, and ensure catalog checks pass.
 2. Open **Actions → Kaggle dataset → Run workflow** on main.
 3. Choose `version`, check the rights confirmation, add concise release notes, and run. Use `package` without confirmation to generate an artifact only.
-4. The job publishes all approved files with Kaggle's tabular-conversion disabled and compares an anonymous public download byte-for-byte with the package. Do not rerun `create-public` after a successful creation. If upload succeeds but verification times out, inspect the dataset and processing status before retrying.
+4. The job publishes all approved files with Kaggle's tabular-conversion disabled and compares the anonymous public ZIP or each individual public file and listing byte-for-byte with the package. Do not rerun `create-public` after a successful creation. If upload succeeds but verification times out, inspect the dataset and processing status before retrying.
 5. Kaggle keeps the release history; version.json ties every release to its GitHub snapshot.
 
-Package and publishing commands use the [Kaggle CLI documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md). No automatic updates are published for ordinary merges, scheduled jobs, or pull requests. After confirming the public dataset is accessible, place its verified link in the project README and website.
+Package and publishing commands use the [Kaggle CLI documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md). No automatic updates are published for ordinary merges, scheduled jobs, or pull requests. The project README and website link to the public dataset.
