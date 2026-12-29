@@ -64,7 +64,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 11px 15px; font-weight: 650; text-decoration: none; min-height: 44px; }
 .secondary { background: var(--card); border: 1px solid #b97952; color: var(--accent-dark); white-space: nowrap; }
 .secondary:hover { background: #f5e2ce; }
-.controls { background: var(--card); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .85fr); gap: 16px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); }
+.controls { background: var(--card); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); }
+.search-wrap, .filter-help { grid-column: 1 / -1; }
+.filter-help { color: var(--muted); font-size: .82rem; margin: 0; }
 .controls label { display: block; font-size: .83rem; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
 .controls input, .controls select { min-height: 46px; width: 100%; border: 1px solid #bda994; border-radius: 8px; padding: 10px 12px; color: var(--ink); background: white; }
 .controls input::placeholder { color: #78695e; }
@@ -85,6 +87,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .flavor-info { min-width: 0; }
 .flavor-info strong { font-size: 1rem; font-weight: 650; display: block; overflow-wrap: anywhere; }
 .metadata { color: var(--muted); font-size: .83rem; display: block; margin-top: 2px; }
+.availability-label { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+.availability-label[data-status="available"] { color: var(--green); font-weight: 650; }
+.availability-label[data-status="discontinued"] { color: var(--accent-dark); font-weight: 650; }
 .flavor[data-tried="true"] .flavor-info strong { color: var(--green); }
 .sources, .source-note { font-size: .82rem; color: var(--muted); max-width: min(240px, 28vw); overflow-wrap: anywhere; }
 .sources summary, .category-sources summary { color: var(--accent-dark); font-weight: 650; padding-block: 8px; }
