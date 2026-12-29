@@ -645,6 +645,70 @@ def achievement_smoke(browser, url, catalog, width, height):
             assert page.locator('[data-achievement="cookie-rookie"]').get_attribute("data-unlocked") == "true"
 
 
+def external_link_smoke(browser, url, catalog, width, height):
+    with browser.new_context(viewport={"width": width, "height": height},
+                             is_mobile=width < 500, has_touch=width < 500) as context:
+        page = context.new_page()
+        page.goto(url)
+        entries = catalog["flavors"]
+        first = entries[0]["id"]
+        checkmark(page, first).check()
+        page.locator("#tasting-filter").select_option("untried")
+        page.locator("#search").fill("United States")
+        page.locator("#catalog-view").select_option("year")
+        visible = visible_ids(page)
+        assert len(visible) > 20
+        row = page.locator(f'[data-flavor-id="{visible[24]}"]')
+        row.locator(".sources summary").click()
+        link = row.locator(".sources a").first
+        assert link.get_attribute("target") == "_blank"
+        assert {"noopener", "noreferrer"} <= set(link.get_attribute("rel").split())
+        assert link.locator(".external-link-icon").get_attribute("aria-hidden") == "true"
+        assert "opens in a new tab" in link.locator(".visually-hidden").text_content()
+        destination = link.get_attribute("href")
+        # Stub the external destination without contacting the third-party site.
+        seen = []
+        def intercept(route):
+            seen.append(route.request.headers)
+            route.fulfill(status=200, content_type="text/html", body="<html><title>External source test</title><p>External source test</p></html>")
+        context.route(lambda address: urlsplit(address).netloc == urlsplit(destination).netloc, intercept)
+        link.scroll_into_view_if_needed()
+        y = page.evaluate("window.scrollY")
+        assert y > 500
+        before = link.bounding_box()["y"]
+        with page.expect_popup() as popup_event:
+            if width < 500:
+                link.tap()
+            else:
+                link.press("Enter")
+        popup = popup_event.value
+        popup.wait_for_load_state()
+        assert popup.title() == "External source test"
+        assert popup.evaluate("window.opener === null && document.referrer === ''")
+        assert seen and all("referer" not in headers for headers in seen)
+        popup.close()
+        assert page.url == url
+        assert abs(page.evaluate("window.scrollY") - y) < 8
+        assert abs(link.bounding_box()["y"] - before) < 8
+        assert page.locator("#tasting-filter").input_value() == "untried"
+        assert page.locator("#search").input_value() == "United States"
+        assert page.locator("#catalog-view").input_value() == "year"
+        assert visible_ids(page) == visible
+        assert page.locator("#tried-count").inner_text() == "1"
+        assert page.evaluate("key => JSON.parse(localStorage.getItem(key))", "oreo-flavor-tasting:tried:v1") == [first]
+        assert row.locator(".sources").get_attribute("open") is not None
+        # The site's skip link stays in the same tab and navigates to the catalog.
+        skip = page.locator(".skip-link")
+        assert skip.get_attribute("target") is None
+        skip.focus()
+        skip.press("Enter")
+        assert urlsplit(page.url).fragment == "catalog"
+        assert len(context.pages) == 1
+        assert page.locator("#search").input_value() == "United States"
+        assert page.locator("#tried-count").inner_text() == "1"
+        print(f"{width}px: verified external popup, no opener/referrer, preserved scroll/filter/checkmarks, and same-tab anchor.")
+
+
 def main():
     catalog = json.loads((ROOT / "data/flavors.json").read_text(encoding="utf-8"))
     parser = TrackerHTML()
@@ -672,6 +736,7 @@ def main():
                         share_smoke(browser, url, catalog, width, height)
                         theme_print_smoke(browser, url, catalog, width, height)
                         achievement_smoke(browser, url, catalog, width, height)
+                        external_link_smoke(browser, url, catalog, width, height)
                     backup_smoke(browser, url, catalog)
                     context = browser.new_context(java_script_enabled=False)
                     page = context.new_page()
@@ -683,6 +748,8 @@ def main():
                     assert not page.locator("#open-share").is_visible()
                     assert not page.locator("#theme-controls").is_visible()
                     assert not page.locator("#achievements").is_visible()
+                    assert page.locator(".star-link").get_attribute("target") == "_blank"
+                    assert page.locator(".star-link").get_attribute("rel") == "noopener noreferrer"
                     page.emulate_media(color_scheme="dark")
                     assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
                     page.emulate_media(media="print")
