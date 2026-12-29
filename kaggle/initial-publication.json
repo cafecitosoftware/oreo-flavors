@@ -1,0 +1,7 @@
+{
+  "dataset": "bertcafecito/oreo-flavors",
+  "action": "create-public",
+  "license": "MIT",
+  "rights_confirmed": true,
+  "catalog_sha256": "01d44ee7be6ed84c3dad31309ebcae2be38e14d092c88442d985c326ef910826"
+}
