@@ -42,6 +42,8 @@ Optionally configure `oreo-flavors.cafecitosoftware.com` in Pages settings after
 - Search, collection and tasting filters run in the browser. Reset progress requires confirmation.
 - If local storage is unavailable, a notice explains that progress is session-only.
 - The entire catalog remains readable with JavaScript disabled.
-- Personal Markdown checkmarks in GitHub forks remain a separate workflow. Website progress is tied to this browser and site origin and does not synchronize across devices or a future domain change.
+- **Export progress** downloads a local JSON backup containing only a format identifier, version and checked stable IDs. **Import progress** merges the backup into existing progress without removing checkmarks. Invalid or oversized (over 1 MB) files are rejected. IDs not in the current catalog are kept but do not count toward completion until they appear in a future release.
+- Backups are read and written locally; no upload, account or network transfer is involved. Keep your backup private if desired.
+- Personal Markdown checkmarks in GitHub forks remain a separate workflow. Website progress is tied to this browser and site origin and does not automatically synchronize across devices or a future domain change; export before switching domains, then import on the new site.
 
 Follow [CONTRIBUTING.md](../CONTRIBUTING.md) to submit a new flavor or correct evidence. The site is independent and fan-maintained.
