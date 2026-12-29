@@ -1,0 +1,47 @@
+# Oreo Flavor Tasting website
+
+The collector tracker is a small Hugo static site. It reads [data/flavors.json](../data/flavors.json) directly through a Hugo data mount; there is no secondary catalog, server, login, or database. Its styles and browser JavaScript live under `site/static/`, the home template is `site/layouts/home.html`, and configuration is in `hugo.toml` at the repository root. The existing cartoon social-preview artwork is mounted as a static asset.
+
+## Local development
+
+Install [Hugo](https://gohugo.io/installation/) version 0.147.9 (standard edition is sufficient). From the root:
+
+```bash
+hugo server
+```
+
+Open the local URL shown in the terminal. For a production build and smoke test:
+
+```bash
+hugo --minify --panicOnWarning
+python3 scripts/validate_site.py
+node --check site/static/js/tracker.js
+```
+
+The workflow also checks real Chromium behavior at desktop and mobile widths, including filters, local storage, resets and no-JavaScript catalog access. To run that test locally, install `playwright==1.62.0` using pip, run `python3 -m playwright install chromium --only-shell`, then run `python3 scripts/smoke_test_tracker.py` after building.
+
+The generated `public/` directory is ignored by Git. Do not commit built HTML. Adding a catalog entry updates the site automatically on the next build.
+
+## GitHub Pages setup (one time)
+
+A repository administrator needs to enable Pages:
+
+1. Open [Settings → Pages](https://github.com/cafecitosoftware/oreo-flavors/settings/pages).
+2. Under **Build and deployment**, select **GitHub Actions** as the source.
+3. Merge the site PR, then run **Actions → Hugo tracker → Run workflow** on `main` if the first deployment did not run automatically.
+4. Open the URL reported by the deployment job. The default project URL is `https://cafecitosoftware.github.io/oreo-flavors/`.
+
+The workflow builds and validates every PR without publishing it; only pushes to main or manual main runs deploy when Pages is enabled. It reads the configured Pages base URL to support a project subpath or future custom domain. If Pages is not enabled, build verification still runs and deployment is skipped.
+
+Optionally configure `oreo-flavors.cafecitosoftware.com` in Pages settings after confirming DNS and domain ownership; add a CNAME record pointing to `cafecitosoftware.github.io` and enable HTTPS after GitHub verifies it. No custom domain or DNS record is assumed to exist.
+
+## Tasting behavior and privacy
+
+- Checkboxes are stored locally in the browser using stable flavor IDs, not sent to GitHub or a backend.
+- The tracker counts only the currently published catalog, and retains previously stored IDs if the catalog changes.
+- Search, collection and tasting filters run in the browser. Reset progress requires confirmation.
+- If local storage is unavailable, a notice explains that progress is session-only.
+- The entire catalog remains readable with JavaScript disabled.
+- Personal Markdown checkmarks in GitHub forks remain a separate workflow. Website progress is tied to this browser and site origin and does not synchronize across devices or a future domain change.
+
+Follow [CONTRIBUTING.md](../CONTRIBUTING.md) to submit a new flavor or correct evidence. The site is independent and fan-maintained.

@@ -1,0 +1,9 @@
+# Hugo build output and local cache
+/public/
+/resources/_gen/
+/.hugo_build.lock
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,23 @@
+baseURL = "https://cafecitosoftware.github.io/oreo-flavors/"
+languageCode = "en-us"
+title = "Oreo Flavor Tasting"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+enableRobotsTXT = true
+
+[params]
+  description = "A fan-maintained Oreo flavor checklist. Discover, taste and track your collection."
+  repository = "https://github.com/cafecitosoftware/oreo-flavors"
+
+[module]
+  [[module.mounts]]
+    source = "site/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "site/static"
+    target = "static"
+  [[module.mounts]]
+    source = "data/flavors.json"
+    target = "data/flavors.json"
+  [[module.mounts]]
+    source = "assets/social-preview.jpg"
+    target = "static/images/social-preview.jpg"

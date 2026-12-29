@@ -1,0 +1,157 @@
+{{- $catalog := site.Data.flavors -}}
+{{- $repo := site.Params.repository -}}
+{{- $total := len $catalog.flavors -}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }} | Your cookie collection</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ site.Home.Permalink }}">
+  <meta property="og:image" content="{{ "images/social-preview.jpg" | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ site.Home.Permalink }}">
+  <link rel="stylesheet" href="{{ "css/tracker.css" | relURL }}">
+  <script src="{{ "js/tracker.js" | relURL }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to checklist</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ site.Home.RelPermalink }}">
+        <span class="brand-cookie" aria-hidden="true">🍪</span>
+        <span>Oreo Flavor Tasting <small>by Cafecito Software</small></span>
+      </a>
+      <nav aria-label="Project links">
+        <a href="{{ $repo }}">Repository</a>
+        <a href="{{ $repo }}/blob/main/CONTRIBUTING.md">Contribute</a>
+        <a class="star-link" href="{{ $repo }}" title="Open the repository and select Star"><span aria-hidden="true">★</span> Star on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Your tasting checklist</h1>
+        <p>Find your next favorite, check off the cookies you've tried, and watch your collection grow.</p>
+        <div class="progress-card">
+          <div class="progress-top">
+            <div><strong id="tried-count">0</strong><span class="progress-total"> / {{ $total }} tasted</span></div>
+            <span class="percentage" id="percent">0%</span>
+          </div>
+          <progress id="progress" value="0" max="{{ $total }}" aria-label="Flavor collection progress"></progress>
+          <p id="progress-label" aria-live="polite">Your next cookie awaits.</p>
+        </div>
+      </div>
+      <img class="hero-image" src="{{ "images/social-preview.jpg" | relURL }}" width="1280" height="640" alt="Playful chocolate sandwich cookie mascots with a coffee cup and a tasting checklist.">
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <h2 id="catalog-title">Explore the flavors</h2>
+          <p>Check a flavor when you've tasted it. No sign-in needed.</p>
+        </div>
+        <a class="button secondary" href="{{ $repo }}/issues/new?template=new-flavor.yml">+ Suggest a flavor</a>
+      </div>
+      <noscript><p class="notice">JavaScript is disabled. You can browse the entire catalog, but personal checkmarks require JavaScript.</p></noscript>
+      <p class="notice" id="storage-notice" hidden>Your browser is not allowing local storage. Progress will last only until you leave or refresh this page.</p>
+      <div id="controls" class="controls" hidden>
+        <div class="search-wrap">
+          <label for="search">Search flavors</label>
+          <input type="search" id="search" placeholder="Try chocolate, matcha, Japan…" autocomplete="off">
+        </div>
+        <div class="filter-wrap">
+          <label for="category">Collection</label>
+          <select id="category">
+            <option value="all">All collections</option>
+            {{ range $catalog.categories }}<option value="{{ .id }}">{{ .title }}</option>{{ end }}
+          </select>
+        </div>
+        <div class="filter-wrap">
+          <label for="tasting-filter">Tasting status</label>
+          <select id="tasting-filter">
+            <option value="all">All flavors</option>
+            <option value="untried">Not yet tasted</option>
+            <option value="tried">Tasted</option>
+          </select>
+        </div>
+      </div>
+      <div class="results-bar">
+        <p id="results-count" aria-live="polite">{{ $total }} flavors</p>
+        <button id="reset-filters" class="text-button" type="button" hidden>Clear filters</button>
+      </div>
+
+      <div id="empty" class="empty-state" hidden>
+        <span aria-hidden="true">🍪</span>
+        <h3>No matching flavors</h3>
+        <p>Try a different search or clear the filters.</p>
+      </div>
+
+      {{ range $category := $catalog.categories }}
+      {{ $entries := where $catalog.flavors "category" $category.id }}
+      <section class="collection" data-category="{{ $category.id }}" aria-labelledby="category-{{ $category.id }}">
+        <div class="collection-heading">
+          <h3 id="category-{{ $category.id }}">{{ $category.title }}</h3>
+          <span class="collection-count">{{ len $entries }} flavors</span>
+        </div>
+        <ul class="flavor-list">
+          {{ range $flavor := $entries }}
+          <li class="flavor" data-flavor-id="{{ .id }}" data-category="{{ .category }}" data-search="{{ .name }} {{ .market | default "Unknown market" }}">
+            <div class="flavor-content">
+              <label class="flavor-label" for="flavor-{{ .id }}">
+                <input type="checkbox" id="flavor-{{ .id }}" class="taste-checkbox" data-id="{{ .id }}" disabled>
+                <span class="flavor-info">
+                  <strong>{{ .name }}</strong>
+                  <span class="metadata">{{ .market | default "Unknown market" }} <span aria-hidden="true">·</span> {{ .release_year | default "Year unknown" }}</span>
+                </span>
+              </label>
+              {{ if .references }}
+              <details class="sources">
+                <summary>Evidence</summary>
+                <ul>
+                  {{ range .references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}
+                </ul>
+              </details>
+              {{ else }}
+              <span class="source-note">Category sources</span>
+              {{ end }}
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+        <details class="category-sources">
+          <summary>About this collection and its sources</summary>
+          {{ with $category.description }}<p>{{ . }}</p>{{ end }}
+          <p>General category references are not individual verification of every release.</p>
+          <ul>{{ range $category.references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>
+        </details>
+      </section>
+      {{ end }}
+      <div class="bottom-actions">
+        <p>Progress is stored in this browser on this device, not in the public catalog.</p>
+        <button class="text-button danger" type="button" id="reset-progress" hidden>Reset tasting progress</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>☕ Cafecito Software</strong>
+        <p>Independent, fan-maintained project. Not affiliated with or endorsed by Mondelēz International. OREO is a trademark of its owner. Release years describe documented releases; availability varies.</p>
+      </div>
+      <nav aria-label="More project links">
+        <a href="{{ $repo }}">View source</a>
+        <a href="{{ $repo }}/blob/main/CONTRIBUTING.md">Contribution guide</a>
+        <a href="{{ $repo }}/discussions">Community discussions</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

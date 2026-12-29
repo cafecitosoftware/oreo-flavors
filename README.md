@@ -52,6 +52,12 @@ The [canonical JSON catalog](data/flavors.json) is the single source of truth. T
 
 Download a file using its GitHub **Raw** or download button. See the [data dictionary](docs/data-dictionary.md) and [JSON schema](data/flavors.schema.json) for stable IDs, documented release years, unknown values, and source attribution. The public catalog never includes personal tasting progress.
 
+## 🌐 Web tasting tracker
+
+A mobile-friendly Hugo tracker is included in this repository. Browse and search the catalog, check off flavors, and track your personal progress in your browser without a GitHub account. When GitHub Pages is enabled, the site is published at [the tracker URL](https://cafecitosoftware.github.io/oreo-flavors/).
+
+See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser.
+
 ## ✅ Start your personal tasting collection
 
 Start your own Oreo tasting challenge by tracking the flavors you have tried. You only need a GitHub account — no app, installation, database, or subscription.
@@ -145,6 +151,7 @@ There is no cost and no commitment. A star is a simple way to support the projec
 | [data/flavors.csv](data/flavors.csv) | Generated CSV export |
 | [flavors.md](flavors.md) | Generated master flavor checklist |
 | [docs/data-dictionary.md](docs/data-dictionary.md) | Field definitions and evidence rules |
+| [docs/site.md](docs/site.md) | Hugo website development and deployment |
 | [tasting-notes.md](tasting-notes.md) | Optional personal tasting journal |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to suggest or add varieties |
 | [DISCUSSIONS.md](DISCUSSIONS.md) | Collector community, conversation, and moderation guide |

@@ -1,0 +1,97 @@
+name: Hugo tracker
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hugo-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: "0.147.9"
+
+jobs:
+  build:
+    name: Build and validate Hugo tracker
+    if: github.repository == 'cafecitosoftware/oreo-flavors'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Hugo (verified release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          checksums="hugo_${HUGO_VERSION}_checksums.txt"
+          release="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" "$release/$archive"
+          curl --fail --silent --show-error --location --retry 3 --output "$checksums" "$release/$checksums"
+          grep "  $archive$" "$checksums" | sha256sum --check -
+          tar -xzf "$archive" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Configure GitHub Pages
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+        uses: actions/configure-pages@v5
+      - name: Build Hugo
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        shell: bash
+        run: |
+          if [[ -n "$PAGES_BASE_URL" ]]; then
+            hugo --baseURL "${PAGES_BASE_URL%/}/" --minify --panicOnWarning
+          else
+            hugo --minify --panicOnWarning
+          fi
+      - name: Validate site output and JavaScript
+        run: |
+          python3 scripts/validate_site.py
+          node --check site/static/js/tracker.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser smoke-test dependency
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium --only-shell
+      - name: Test tracker in Chromium
+        run: python3 scripts/smoke_test_tracker.py
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Report Pages configuration
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.has_pages
+        run: echo "Enable GitHub Pages in Settings > Pages > GitHub Actions, then run this workflow again."
+
+  deploy:
+    name: Deploy tracker to GitHub Pages
+    needs: build
+    if: github.repository == 'cafecitosoftware/oreo-flavors' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
