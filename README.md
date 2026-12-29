@@ -54,7 +54,9 @@ Download a file using its GitHub **Raw** or download button. See the [data dicti
 
 ## 🌐 Web tasting tracker
 
-A mobile-friendly Hugo tracker is included in this repository. Browse and search the catalog, check off flavors, and track your personal progress in your browser without a GitHub account. When GitHub Pages is enabled, the site is published at [the tracker URL](https://cafecitosoftware.github.io/oreo-flavors/).
+A mobile-friendly Hugo tracker is included in this repository. Browse and search the catalog by collection, country, documented release year, availability or tasting status; switch to release history to explore newest documented releases first; check off flavors and track your personal progress in your browser without a GitHub account. When GitHub Pages is enabled, the site is published at [the tracker URL](https://cafecitosoftware.github.io/oreo-flavors/).
+
+Release history includes rereleases and clearly marks unknown years. Availability is separate from release history; an unverified listing does not establish current stock.
 
 See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser. Use **Export progress** to download a JSON backup and **Import progress** to merge it on another browser or device without losing existing checkmarks. No account or upload is required.
 
