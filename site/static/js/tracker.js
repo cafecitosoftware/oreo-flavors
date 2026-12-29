@@ -1,6 +1,26 @@
 (function () {
   "use strict";
 
+  const THEME_KEY = "oreo-flavor-tasting:theme:v1";
+  const themeSelect = document.querySelector("#theme-select");
+  const root = document.documentElement;
+  themeSelect.value = ["light", "dark"].includes(root.dataset.theme) ? root.dataset.theme : "system";
+  themeSelect.addEventListener("change", function () {
+    const preference = themeSelect.value;
+    if (preference === "system") delete root.dataset.theme;
+    else root.dataset.theme = preference;
+    try {
+      if (preference === "system") window.localStorage.removeItem(THEME_KEY);
+      else window.localStorage.setItem(THEME_KEY, preference);
+    } catch (error) { /* The selected theme still works for this session. */ }
+  });
+  document.querySelector("#theme-controls").hidden = false;
+  const printButton = document.querySelector("#print-checklist");
+  printButton.addEventListener("click", function () { window.print(); });
+  printButton.hidden = false;
+  const printRows = Array.from(document.querySelectorAll("[data-print-id]"));
+  const printProgress = document.querySelector("#print-progress");
+
   const STORAGE_KEY = "oreo-flavor-tasting:tried:v1";
   const BACKUP_FORMAT = "oreo-flavor-tasting";
   const BACKUP_VERSION = 2;
@@ -132,7 +152,11 @@
   }
 
   function updateProgress() {
-    const {count, percentage} = collectionStatistics();
+    const {count, total, percentage} = collectionStatistics();
+    printRows.forEach(function (row) {
+      row.dataset.checked = String(tried.has(row.dataset.printId));
+    });
+    printProgress.textContent = count + " of " + total + " flavors tasted";
     triedCount.textContent = count;
     progress.value = count;
     percent.textContent = percentage + "%";
