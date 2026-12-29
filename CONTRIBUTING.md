@@ -31,7 +31,7 @@ Include the product name, market/country, release year if known, and a brief exp
 
 ## Dataset redistribution
 
-The canonical factual catalog may be included in versioned Kaggle releases under the project's existing MIT terms where authorized. Contribute only material you have the right to share under those terms; preserve source titles and links, summarize facts rather than copying protected descriptions, and exclude private tasting records and third-party images. See the [dataset license note](LICENSE-DATA.md) and [Kaggle publishing guide](docs/kaggle.md).
+The canonical factual catalog may be included in [versioned Kaggle releases](https://www.kaggle.com/datasets/bertcafecito/oreo-flavors) under the project's existing MIT terms where authorized. Contribute only material you have the right to share under those terms; preserve source titles and links, summarize facts rather than copying protected descriptions, and exclude private tasting records and third-party images. See the [dataset license note](LICENSE-DATA.md) and [Kaggle publishing guide](docs/kaggle.md).
 
 ## Submit a pull request
 
