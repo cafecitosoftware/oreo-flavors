@@ -537,6 +537,114 @@ def theme_print_smoke(browser, url, catalog, width, height):
         print(f"{width}px: verified theme contrast, system changes, keyboard selection, persistence and full print checklist.")
 
 
+def achievement_smoke(browser, url, catalog, width, height):
+    entries = catalog["flavors"]
+    ids = [f["id"] for f in entries]
+    verified = {}
+    for f in entries:
+        if f["country"] and f["market"] and f["reference_scope"] == "entry" and f["references"]:
+            verified.setdefault(f["country"], f["id"])
+    key = "oreo-flavor-tasting:tried:v1"
+    milestones = {"cookie-rookie": 5, "explorer": 15, "collector": 25, "master": 50, "legend": 100}
+    unknown = "oreo-future-achievement-test"
+    with browser.new_context(viewport={"width": width, "height": height}, color_scheme="dark") as context:
+        context.add_init_script("""window.badgeCopies = [];
+        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {
+            writeText: async text => { if (window.denyBadgeCopy) throw Error('denied'); window.badgeCopies.push(text); }
+        }});""")
+        page = context.new_page()
+        page.goto(url)
+        assert page.locator("#achievement-count").inner_text() == "0 of 6 unlocked"
+        assert not page.locator("#achievements").get_attribute("open")
+        page.locator("#achievements summary").press("Enter")
+        assert page.locator(".achievement:visible").count() == 6
+        assert page.locator(".achievement-share:disabled").count() == 6
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+        def seed(selected):
+            page.evaluate("([key, ids]) => localStorage.setItem(key, JSON.stringify(ids))", [key, selected])
+            page.reload()
+            page.locator("#achievements summary").click()
+
+        def card(name):
+            return page.locator(f'[data-achievement="{name}"]')
+
+        # Check both sides of every threshold, with an unknown saved ID ignored.
+        amounts = sorted({n for goal in milestones.values() for n in (goal-1, goal)}) if width == 1440 else [4, 5]
+        for count in amounts:
+            if count > len(ids):
+                continue
+            seed(ids[:count] + [unknown])
+            for name, goal in milestones.items():
+                assert card(name).get_attribute("data-unlocked") == str(count >= goal).lower()
+                assert card(name).locator("progress").evaluate("(e) => e.value") == min(count, goal)
+                assert card(name).locator(".achievement-share").is_enabled() == (count >= goal)
+        # Same market is counted once; a legacy-only entry and unknown ID do not add markets.
+        chosen = list(verified.values())[:4]
+        legacy = next((f["id"] for f in entries if f["reference_scope"] != "entry"), None)
+        repeated = next((f["id"] for f in entries if f["country"] in list(verified)[:4] and f["reference_scope"] == "entry" and f["id"] not in chosen), None)
+        seed(chosen + [x for x in (legacy, repeated, unknown) if x])
+        assert card("global-collector").locator("progress").evaluate("(e) => e.value") == len(chosen)
+        assert card("global-collector").get_attribute("data-unlocked") == "false"
+        if len(verified) >= 5:
+            fifth = list(verified.values())[4]
+            checkmark(page, fifth).check()
+            assert card("global-collector").get_attribute("data-unlocked") == "true"
+            checkmark(page, fifth).uncheck()
+            assert card("global-collector").get_attribute("data-unlocked") == "false"
+            upload(page, json.dumps({"format":"oreo-flavor-tasting","version":1,"triedIds":[fifth]}).encode())
+            assert card("global-collector").get_attribute("data-unlocked") == "true"
+
+        seed(ids[:5] + [unknown])
+        page.evaluate("""id => localStorage.setItem('oreo-flavor-tasting:journal:v1', JSON.stringify({
+            [id]: {rating:'up', date:'2026-12-03', notes:'PRIVATE ACHIEVEMENT TEST', buyAgain:'yes'}
+        }))""", ids[0])
+        page.reload()
+        page.locator("#achievements summary").click()
+        page.locator("#search").fill("nonexistent-cookie-zzzzzz")
+        assert card("cookie-rookie").get_attribute("data-unlocked") == "true"
+        assert page.evaluate("window.badgeCopies.length") == 0
+        button = card("cookie-rookie").locator(".achievement-share")
+        button.press("Enter")
+        dialog = page.locator("#achievement-dialog")
+        assert dialog.is_visible()
+        canonical = page.locator('link[rel="canonical"]').get_attribute("href")
+        markdown = page.locator("#achievement-markdown").input_value()
+        assert markdown == f"[![Oreo collector: Cookie Rookie]({canonical}badges/cookie-rookie.svg)]({canonical})"
+        page.locator("#achievement-badge-preview").evaluate("(e) => e.decode()")
+        assert "PRIVATE ACHIEVEMENT TEST" not in markdown and ids[0] not in markdown
+        page.locator("#copy-achievement").click()
+        assert page.evaluate("window.badgeCopies") == [markdown]
+        page.evaluate("window.denyBadgeCopy = true")
+        page.locator("#copy-achievement").click()
+        assert "Copy the selected Markdown" in page.locator("#achievement-share-status").inner_text()
+        assert page.locator("#achievement-markdown").evaluate("(e) => e.selectionStart === 0 && e.selectionEnd === e.value.length")
+        page.locator("#close-achievement").click()
+        page.emulate_media(media="print")
+        assert not page.locator("#achievements").is_visible()
+        page.emulate_media(media="screen")
+        page.once("dialog", lambda d: d.accept())
+        page.locator("#reset-progress").click()
+        assert page.locator("#achievement-count").inner_text() == "0 of 6 unlocked"
+        assert page.locator(".achievement-share:disabled").count() == 6
+        print(f"{width}px: verified achievement thresholds, distinct sourced markets, privacy, badge Markdown, copy fallback and reset.")
+
+    # A saved check for an entry absent from an older catalog must count only when it appears.
+    if width == 1440 and len(ids) >= 5:
+        with browser.new_context() as context:
+            context.add_init_script(f"localStorage.setItem({json.dumps(key)}, {json.dumps(json.dumps(ids[:5]))})")
+            page = context.new_page()
+            def older(route):
+                response = route.fetch()
+                route.fulfill(response=response, body=response.text() + f"<script>document.querySelector('[data-flavor-id={ids[4]}]').remove();</script>")
+            page.route(url, older)
+            page.goto(url)
+            assert page.locator('[data-achievement="cookie-rookie"]').get_attribute("data-unlocked") == "false"
+            page.unroute(url, older)
+            page.reload()
+            assert page.locator('[data-achievement="cookie-rookie"]').get_attribute("data-unlocked") == "true"
+
+
 def main():
     catalog = json.loads((ROOT / "data/flavors.json").read_text(encoding="utf-8"))
     parser = TrackerHTML()
@@ -563,6 +671,7 @@ def main():
                         smoke(browser, url, catalog, width, height)
                         share_smoke(browser, url, catalog, width, height)
                         theme_print_smoke(browser, url, catalog, width, height)
+                        achievement_smoke(browser, url, catalog, width, height)
                     backup_smoke(browser, url, catalog)
                     context = browser.new_context(java_script_enabled=False)
                     page = context.new_page()
@@ -573,6 +682,7 @@ def main():
                     assert not page.locator(".journal-edit").first.is_visible()
                     assert not page.locator("#open-share").is_visible()
                     assert not page.locator("#theme-controls").is_visible()
+                    assert not page.locator("#achievements").is_visible()
                     page.emulate_media(color_scheme="dark")
                     assert page.locator("html").evaluate("(e) => getComputedStyle(e).colorScheme") == "dark"
                     page.emulate_media(media="print")
