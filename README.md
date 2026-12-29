@@ -62,7 +62,7 @@ A mobile-friendly Hugo tracker is included in this repository. Browse and search
 
 Release history includes rereleases and clearly marks unknown years. Availability is separate from release history; an unverified listing does not establish current stock.
 
-Keep a private tasting journal for each flavor: rate it from 1–5 stars, record a tasting date, write notes, and mark whether you would buy it again. Filter your collection by journal entries, favorites, or top ratings. Notes stay in your browser, separate from checkmarks and the public dataset.
+Keep a private tasting journal for each flavor: give it a thumbs up or thumbs down, record a tasting date, write notes, and mark whether you would buy it again. Filter your collection by journal entries, favorites, thumbs-up ratings, or thumbs-down ratings. Notes stay in your browser, separate from checkmarks and the public dataset.
 
 See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser. Use **Export progress** to download a private JSON backup of checkmarks and journal entries and **Import progress** to merge it on another browser or device without overwriting existing entries. Version 1 checkmark-only backups still import. No account or upload is required.
 
