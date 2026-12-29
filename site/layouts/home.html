@@ -25,7 +25,7 @@
   <script src="{{ "js/tracker.js" | relURL }}" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#catalog">Skip to checklist</a>
+  {{ partial "site-link.html" (dict "href" "#catalog" "text" "Skip to checklist" "class" "skip-link") }}
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="{{ site.Home.RelPermalink }}">
@@ -33,9 +33,9 @@
         <span>Oreo Flavor Tasting <small>by Cafecito Software</small></span>
       </a>
       <nav aria-label="Project links">
-        <a href="{{ $repo }}">Repository</a>
-        <a href="{{ $repo }}/blob/main/CONTRIBUTING.md">Contribute</a>
-        <a class="star-link" href="{{ $repo }}" title="Open the repository and select Star"><span aria-hidden="true">★</span> Star on GitHub</a>
+        {{ partial "site-link.html" (dict "href" $repo "text" "Repository") }}
+        {{ partial "site-link.html" (dict "href" (printf "%s/blob/main/CONTRIBUTING.md" $repo) "text" "Contribute") }}
+        {{ partial "site-link.html" (dict "href" $repo "text" (`<span aria-hidden="true">★</span> Star on GitHub` | safeHTML) "class" "star-link" "title" "Open the repository and select Star") }}
         <div id="theme-controls" class="theme-controls" hidden>
           <label for="theme-select">Theme</label>
           <select id="theme-select">
@@ -108,7 +108,7 @@
         </div>
         <div class="catalog-actions">
           <button id="print-checklist" class="button secondary" type="button" hidden>Print full checklist</button>
-          <a class="button secondary" href="{{ $repo }}/issues/new?template=new-flavor.yml">+ Suggest a flavor</a>
+          {{ partial "site-link.html" (dict "href" (printf "%s/issues/new?template=new-flavor.yml" $repo) "text" "+ Suggest a flavor" "class" "button secondary") }}
         </div>
       </div>
       <noscript><p class="notice">JavaScript is disabled. You can browse the entire catalog, but personal checkmarks and notes require JavaScript.</p></noscript>
@@ -204,14 +204,14 @@
               <details class="sources">
                 <summary>Evidence</summary>
                 <ul>
-                  {{ range .references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}
+                  {{ range .references }}<li>{{ partial "site-link.html" (dict "href" .url "text" .title) }}</li>{{ end }}
                 </ul>
               </details>
               {{ else }}
               <details class="sources">
                 <summary>Category sources</summary>
                 <p>General references, not individual verification of this flavor.</p>
-                <ul>{{ range $category.references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>
+                <ul>{{ range $category.references }}<li>{{ partial "site-link.html" (dict "href" .url "text" .title) }}</li>{{ end }}</ul>
               </details>
               {{ end }}
             </div>
@@ -226,7 +226,7 @@
           <summary>About this collection and its sources</summary>
           {{ with $category.description }}<p>{{ . }}</p>{{ end }}
           <p>General category references are not individual verification of every release.</p>
-          <ul>{{ range $category.references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>
+          <ul>{{ range $category.references }}<li>{{ partial "site-link.html" (dict "href" .url "text" .title) }}</li>{{ end }}</ul>
         </details>
       </section>
       {{ end }}
@@ -330,10 +330,10 @@
         <p>Independent, fan-maintained project. Not affiliated with or endorsed by Mondelēz International. OREO is a trademark of its owner. Release years describe documented releases; availability varies.</p>
       </div>
       <nav aria-label="More project links">
-        <a href="{{ $repo }}">View source</a>
-        <a href="{{ $repo }}/blob/main/CONTRIBUTING.md">Contribution guide</a>
-        <a href="{{ $repo }}/discussions">Community discussions</a>
-        <a href="https://www.kaggle.com/datasets/bertcafecito/oreo-flavors">Download dataset on Kaggle</a>
+        {{ partial "site-link.html" (dict "href" $repo "text" "View source") }}
+        {{ partial "site-link.html" (dict "href" (printf "%s/blob/main/CONTRIBUTING.md" $repo) "text" "Contribution guide") }}
+        {{ partial "site-link.html" (dict "href" (printf "%s/discussions" $repo) "text" "Community discussions") }}
+        {{ partial "site-link.html" (dict "href" "https://www.kaggle.com/datasets/bertcafecito/oreo-flavors" "text" "Download dataset on Kaggle") }}
       </nav>
     </div>
   </footer>
