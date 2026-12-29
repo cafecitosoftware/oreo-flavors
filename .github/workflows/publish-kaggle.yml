@@ -1,0 +1,148 @@
+name: Kaggle dataset
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['kaggle/initial-publication.json']
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Package only, create the public dataset once, or publish a new version"
+        type: choice
+        options: [package, create-public, version]
+        default: package
+        required: true
+      rights_confirmed:
+        description: "I reviewed this snapshot and confirm redistribution under the existing MIT terms"
+        type: boolean
+        default: false
+      version_notes:
+        description: "Version notes (required for version updates)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Validate and package approved catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/prepare_kaggle_dataset.py --output "$RUNNER_TEMP/kaggle-package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-dataset-package
+          path: ${{ runner.temp }}/kaggle-package
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish approved snapshot and verify public download
+    needs: package
+    if: >-
+      github.repository == 'cafecitosoftware/oreo-flavors' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+        (github.event_name == 'workflow_dispatch' && inputs.action != 'package' && inputs.rights_confirmed))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: kaggle-dataset-package
+          path: ${{ runner.temp }}/kaggle-package
+      - name: Validate publication request
+        id: request
+        env:
+          EVENT: ${{ github.event_name }}
+          REQUESTED_ACTION: ${{ inputs.action }}
+          VERSION_NOTES: ${{ inputs.version_notes }}
+          RIGHTS_CONFIRMED: ${{ inputs.rights_confirmed }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          package = Path(os.environ["RUNNER_TEMP"]) / "kaggle-package"
+          metadata = json.loads((package / "dataset-metadata.json").read_text())
+          version = json.loads((package / "version.json").read_text())
+          assert metadata["id"] == version["dataset"] == "bertcafecito/oreo-flavors"
+          assert metadata["licenses"] == [{"name": "other"}] and version["license"] == "MIT"
+          assert version["source_commit"] == os.environ["GITHUB_SHA"]
+          assert set(p.name for p in package.iterdir()) == set(version["files_sha256"]) | {"version.json", "dataset-metadata.json"}
+          for name, sha in version["files_sha256"].items():
+              assert hashlib.sha256((package / name).read_bytes()).hexdigest() == sha
+          if os.environ["EVENT"] == "push":
+              request = json.loads(Path("kaggle/initial-publication.json").read_text())
+              assert request == {
+                  "dataset": metadata["id"], "action": "create-public", "license": "MIT",
+                  "rights_confirmed": True, "catalog_sha256": version["files_sha256"]["flavors.json"],
+              }, "Initial release request does not match the reviewed snapshot."
+              action = "create-public"
+          else:
+              assert os.environ["RIGHTS_CONFIRMED"] == "true"
+              action = os.environ["REQUESTED_ACTION"]
+              assert action in {"create-public", "version"}
+              if action == "version":
+                  assert os.environ["VERSION_NOTES"].strip(), "Version notes required."
+          with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
+              print(f"action={action}", file=handle)
+          PY
+      - name: Install Kaggle CLI
+        run: python -m pip install kaggle==2.2.6
+      - name: Publish to Kaggle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          ACTION: ${{ steps.request.outputs.action }}
+          VERSION_NOTES: ${{ inputs.version_notes }}
+        shell: bash
+        run: |
+          if [[ -z "$KAGGLE_API_TOKEN" ]]; then
+            echo "::error::Configure the KAGGLE_API_TOKEN repository secret."
+            exit 1
+          fi
+          package="$RUNNER_TEMP/kaggle-package"
+          if [[ "$ACTION" == "create-public" ]]; then
+            kaggle datasets create -p "$package" --public --keep-tabular
+          elif [[ "$ACTION" == "version" ]]; then
+            kaggle datasets version -p "$package" --keep-tabular -m "$VERSION_NOTES"
+          else
+            exit 1
+          fi
+      - name: Verify public download against package
+        shell: bash
+        run: |
+          # No credential is passed to this step: verify anonymous publication, not merely API access.
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --location --max-time 30 \
+              -o "$RUNNER_TEMP/kaggle-public.zip" \
+              https://www.kaggle.com/api/v1/datasets/download/bertcafecito/oreo-flavors \
+              && python scripts/verify_kaggle_download.py "$RUNNER_TEMP/kaggle-package" "$RUNNER_TEMP/kaggle-public.zip"; then
+              echo "Verified public dataset: https://www.kaggle.com/datasets/bertcafecito/oreo-flavors"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Public download has not been verified. Check Kaggle processing status before retrying; do not create another dataset."
+          exit 1
