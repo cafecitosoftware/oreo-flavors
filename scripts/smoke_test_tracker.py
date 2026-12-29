@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -335,6 +336,100 @@ def backup_smoke(browser, url, catalog):
     print("Verified backup download, cross-browser merge, duplicate/invalid/oversized files, retained unknown IDs, reset persistence and catalog growth.")
 
 
+def share_smoke(browser, url, catalog, width, height):
+    entries = catalog["flavors"]
+    first, second = entries[0]["id"], entries[1]["id"]
+    secret = "PRIVATE tasting notes must not be shared"
+    with browser.new_context(viewport={"width": width, "height": height},
+                             is_mobile=width < 500, has_touch=width < 500,
+                             accept_downloads=True) as context:
+        # Simulate the real native/clipboard APIs without opening OS share targets.
+        context.add_init_script("""
+        window.shareCalls = [];
+        window.copied = [];
+        Object.defineProperty(navigator, 'share', {configurable: true, value: async (data) => {
+            window.shareCalls.push(data);
+            if (window.failShare) throw new DOMException('cancel', 'AbortError');
+        }});
+        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {
+            writeText: async (text) => { window.copied.push(text); }
+        }});
+        """)
+        page = context.new_page()
+        page.goto(url)
+        canonical = page.locator('link[rel="canonical"]').get_attribute("href")
+        assert page.evaluate("window.shareCalls.length") == 0
+        page.locator("#open-share").click()
+        assert "0 of " + str(len(entries)) in page.locator("#share-text").input_value()
+        assert page.evaluate("window.shareCalls.length") == 0
+        page.locator("#close-share").click()
+
+        page.evaluate("""data => {
+            localStorage.setItem('oreo-flavor-tasting:tried:v1', JSON.stringify([data.first, data.second, 'oreo-unknown-share-test']));
+            localStorage.setItem('oreo-flavor-tasting:journal:v1', JSON.stringify({
+                [data.first]: {rating: 'up', date: '2026-12-03', notes: data.secret, buyAgain: 'yes'}
+            }));
+        }""", {"first": first, "second": second, "secret": secret})
+        page.reload()
+        page.locator("#tasting-filter").select_option("untried")  # share uses entire current catalog
+        page.locator("#open-share").click()
+        share = page.locator("#share-dialog")
+        assert share.is_visible()
+        assert share.evaluate("(e) => e.getBoundingClientRect().width <= window.innerWidth")
+        text = page.locator("#share-text").input_value()
+        percent = int(2 * 100 / len(entries) + 0.5)
+        assert f"2 of {len(entries)} Oreo flavors ({percent}%)" in text
+        assert canonical in text and secret not in text and first not in text and "2026-12-03" not in text
+        assert page.locator("#share-card").is_visible()
+        assert f"2 of {len(entries)} flavors tasted" in page.locator("#share-card").get_attribute("aria-label")
+        assert page.evaluate("window.shareCalls.length === 0 && window.copied.length === 0")
+        first_png = page.locator("#share-card").evaluate("(e) => e.toDataURL()")
+        page.locator("#native-share").click()
+        calls = page.evaluate("window.shareCalls")
+        assert len(calls) == 1 and calls[0]["url"] == canonical
+        assert secret not in json.dumps(calls) and first not in json.dumps(calls)
+        page.evaluate("window.failShare = true")
+        page.locator("#native-share").click()
+        assert "canceled" in page.locator("#share-status").inner_text()
+        assert page.evaluate("window.copied.length") == 0
+        page.locator("#copy-share").click()
+        assert page.evaluate("window.copied") == [text]
+        assert "copied" in page.locator("#share-status").inner_text()
+        with page.expect_download() as event:
+            page.locator("#download-share").click()
+        download = event.value
+        assert download.suggested_filename == "oreo-collection-progress.png"
+        data = download.path().read_bytes()
+        assert data.startswith(b"\x89PNG\r\n\x1a\n")
+        assert struct.unpack(">II", data[16:24]) == (1200, 630)
+        page.locator("#close-share").click()
+        page.evaluate("""() => localStorage.setItem('oreo-flavor-tasting:journal:v1', '{}')""")
+        page.reload()
+        page.locator("#open-share").click()
+        assert page.locator("#share-text").input_value() == text
+        assert page.locator("#share-card").evaluate("(e) => e.toDataURL()") == first_png, "Journal changes must not affect card pixels"
+        page.locator("#close-share").click()
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.locator("#reset-progress").click()
+        page.locator("#open-share").click()
+        assert f"0 of {len(entries)}" in page.locator("#share-text").input_value()
+        print(f"{width}px: verified share preview, full-catalog counts, opt-in native and copy, PNG dimensions, journal privacy and reset.")
+
+    with browser.new_context(viewport={"width": width, "height": height}) as context:
+        context.add_init_script("""
+        Object.defineProperty(navigator, 'share', {configurable: true, value: undefined});
+        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async () => { throw Error('restricted'); }}});
+        """)
+        page = context.new_page()
+        page.goto(url)
+        page.locator("#open-share").click()
+        assert not page.locator("#native-share").is_visible()
+        page.locator("#copy-share").click()
+        assert "Copy the selected text" in page.locator("#share-status").inner_text()
+        assert page.locator("#share-text").evaluate("(e) => e.selectionStart === 0 && e.selectionEnd === e.value.length")
+        print(f"{width}px: verified manual copy fallback without Web Share or clipboard permission.")
+
+
 def main():
     catalog = json.loads((ROOT / "data/flavors.json").read_text(encoding="utf-8"))
     parser = TrackerHTML()
@@ -359,6 +454,7 @@ def main():
                 try:
                     for width, height in [(1440, 1000), (390, 844), (320, 720)]:
                         smoke(browser, url, catalog, width, height)
+                        share_smoke(browser, url, catalog, width, height)
                     backup_smoke(browser, url, catalog)
                     context = browser.new_context(java_script_enabled=False)
                     page = context.new_page()
@@ -367,6 +463,7 @@ def main():
                     assert page.locator("noscript p").is_visible()
                     assert page.locator(".taste-checkbox").first.is_disabled()
                     assert not page.locator(".journal-edit").first.is_visible()
+                    assert not page.locator("#open-share").is_visible()
                     context.close()
                     print("No JavaScript: full read-only catalog remains visible.")
                     context = browser.new_context()
