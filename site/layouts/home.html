@@ -15,6 +15,12 @@
   <meta property="og:image" content="{{ "images/social-preview.jpg" | absURL }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ site.Home.Permalink }}">
+  <script>
+    try {
+      const preference = localStorage.getItem("oreo-flavor-tasting:theme:v1");
+      if (preference === "light" || preference === "dark") document.documentElement.dataset.theme = preference;
+    } catch (error) { /* CSS follows the system when storage is unavailable. */ }
+  </script>
   <link rel="stylesheet" href="{{ "css/tracker.css" | relURL }}">
   <script src="{{ "js/tracker.js" | relURL }}" defer></script>
 </head>
@@ -30,6 +36,14 @@
         <a href="{{ $repo }}">Repository</a>
         <a href="{{ $repo }}/blob/main/CONTRIBUTING.md">Contribute</a>
         <a class="star-link" href="{{ $repo }}" title="Open the repository and select Star"><span aria-hidden="true">★</span> Star on GitHub</a>
+        <div id="theme-controls" class="theme-controls" hidden>
+          <label for="theme-select">Theme</label>
+          <select id="theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
       </nav>
     </div>
   </header>
@@ -67,7 +81,10 @@
           <h2 id="catalog-title">Explore the flavors</h2>
           <p>Check a flavor when you've tasted it. No sign-in needed.</p>
         </div>
-        <a class="button secondary" href="{{ $repo }}/issues/new?template=new-flavor.yml">+ Suggest a flavor</a>
+        <div class="catalog-actions">
+          <button id="print-checklist" class="button secondary" type="button" hidden>Print full checklist</button>
+          <a class="button secondary" href="{{ $repo }}/issues/new?template=new-flavor.yml">+ Suggest a flavor</a>
+        </div>
       </div>
       <noscript><p class="notice">JavaScript is disabled. You can browse the entire catalog, but personal checkmarks and notes require JavaScript.</p></noscript>
       <p class="notice" id="storage-notice" hidden>Your browser is not allowing local storage. Checkmarks and notes may last only until you leave or refresh this page.</p>
@@ -194,6 +211,22 @@
         <p>Checkmarks and tasting notes stay in this browser, not in the public catalog.</p>
         <button class="text-button danger" type="button" id="reset-progress" hidden>Reset tasting progress</button>
       </div>
+    </section>
+    <section id="print-view" aria-labelledby="print-title">
+      <h1 id="print-title">Oreo Flavor Tasting Checklist</h1>
+      <p id="print-progress">0 of {{ $total }} flavors tasted</p>
+      <p class="print-url">{{ site.Home.Permalink }}</p>
+      {{ range $category := $catalog.categories }}
+      <section class="print-collection">
+        <h2>{{ $category.title }}</h2>
+        <ul>
+          {{ range where $catalog.flavors "category" $category.id }}
+          <li data-print-id="{{ .id }}" data-checked="false"><span class="print-box" aria-hidden="true"></span><span>{{ .name }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+      <p class="print-disclaimer">Independent, fan-maintained project by Cafecito Software; not affiliated with or endorsed by Mondelēz International.</p>
     </section>
   </main>
 
