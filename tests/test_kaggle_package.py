@@ -6,7 +6,7 @@ import unittest
 from zipfile import ZipFile
 
 from scripts.prepare_kaggle_dataset import ROOT, EXPECTED, digest, inventory, prepare
-from scripts.verify_kaggle_download import verify
+from scripts.verify_kaggle_download import verify, verify_public_files
 
 
 class KagglePackageTests(unittest.TestCase):
@@ -34,6 +34,17 @@ class KagglePackageTests(unittest.TestCase):
                     if path.name != "dataset-metadata.json":
                         z.write(path, path.name)
             self.assertTrue(verify(package, archive))
+            names = EXPECTED - {"dataset-metadata.json"}
+            def mock_fetch(url, limit):
+                if "/view/" in url:
+                    return b'{"isPrivate":false}'
+                if "/list/" in url:
+                    return json.dumps({"datasetFiles": [{"name": name} for name in names]}).encode()
+                return (package / url.rsplit("/", 1)[-1]).read_bytes()
+            self.assertTrue(verify_public_files(package, mock_fetch))
+            def private_fetch(url, limit):
+                return b'{"isPrivate":true}'
+            self.assertFalse(verify_public_files(package, private_fetch))
             with ZipFile(archive, "a") as z:
                 z.writestr("private.txt", "unexpected")
             self.assertFalse(verify(package, archive))
