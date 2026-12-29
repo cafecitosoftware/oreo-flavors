@@ -3,7 +3,9 @@
 
   const STORAGE_KEY = "oreo-flavor-tasting:tried:v1";
   const BACKUP_FORMAT = "oreo-flavor-tasting";
-  const BACKUP_VERSION = 1;
+  const BACKUP_VERSION = 2;
+  const JOURNAL_KEY = "oreo-flavor-tasting:journal:v1";
+  const MAX_NOTES = 1000;
   const MAX_BACKUP_BYTES = 1024 * 1024;
   const VALID_ID = /^oreo-[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const rows = Array.from(document.querySelectorAll("[data-flavor-id]"));
@@ -19,6 +21,18 @@
   const search = document.querySelector("#search");
   const category = document.querySelector("#category");
   const status = document.querySelector("#tasting-filter");
+  const journalFilter = document.querySelector("#journal-filter");
+  const journalDialog = document.querySelector("#journal-dialog");
+  const journalForm = document.querySelector("#journal-form");
+  const journalTitle = document.querySelector("#journal-title");
+  const journalRating = document.querySelector("#journal-rating");
+  const journalDate = document.querySelector("#journal-date");
+  const journalBuy = document.querySelector("#journal-buy");
+  const journalNotes = document.querySelector("#journal-notes");
+  const journalError = document.querySelector("#journal-error");
+  const journalDelete = document.querySelector("#journal-delete");
+  let editingRow = null;
+  let journal = new Map();
   const country = document.querySelector("#country");
   const releaseYear = document.querySelector("#release-year");
   const availability = document.querySelector("#availability");
@@ -39,12 +53,56 @@
   const empty = document.querySelector("#empty");
   let tried = new Set();
 
+  function validDate(value) {
+    if (value === "") return true;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
+    const date = new Date(value + "T00:00:00Z");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+
+  function validRecord(record) {
+    return record && typeof record === "object" && !Array.isArray(record) &&
+      Object.keys(record).length === 4 &&
+      (record.rating === null || (Number.isInteger(record.rating) && record.rating >= 1 && record.rating <= 5)) &&
+      validDate(record.date) &&
+      typeof record.notes === "string" && record.notes.length <= MAX_NOTES &&
+      ["", "yes", "no", "unsure"].includes(record.buyAgain) &&
+      (record.rating !== null || record.date || record.notes.trim() || record.buyAgain);
+  }
+
+  function parseJournal(records) {
+    if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Invalid journal");
+    const result = new Map();
+    Object.entries(records).forEach(function ([id, record]) {
+      if (!VALID_ID.test(id) || !validRecord(record)) throw new Error("Invalid journal entry");
+      result.set(id, {rating: record.rating, date: record.date, notes: record.notes, buyAgain: record.buyAgain});
+    });
+    return result;
+  }
+
+  function journalObject() {
+    return Object.fromEntries(Array.from(journal).sort(function (a, b) { return a[0].localeCompare(b[0]); }));
+  }
+
   function restore() {
     try {
       const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
       if (Array.isArray(stored)) {
         tried = new Set(stored.filter(function (id) { return typeof id === "string" && VALID_ID.test(id); }));
       }
+    } catch (error) {
+      storageNotice.hidden = false;
+    }
+    try {
+      journal = parseJournal(JSON.parse(window.localStorage.getItem(JOURNAL_KEY) || "{}"));
+    } catch (error) {
+      storageNotice.hidden = false;
+    }
+  }
+
+  function saveJournal() {
+    try {
+      window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(journalObject()));
     } catch (error) {
       storageNotice.hidden = false;
     }
@@ -73,7 +131,8 @@
     const backup = {
       format: BACKUP_FORMAT,
       version: BACKUP_VERSION,
-      triedIds: Array.from(tried).sort()
+      triedIds: Array.from(tried).sort(),
+      journal: journalObject()
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2) + "\n"], {
       type: "application/json"
@@ -95,23 +154,38 @@
     }
     try {
       const backup = JSON.parse(await file.text());
-      if (!backup || backup.format !== BACKUP_FORMAT || backup.version !== BACKUP_VERSION ||
+      if (!backup || backup.format !== BACKUP_FORMAT || ![1, BACKUP_VERSION].includes(backup.version) ||
           !Array.isArray(backup.triedIds) ||
           !backup.triedIds.every(function (id) { return typeof id === "string" && VALID_ID.test(id); })) {
         throw new Error("Invalid backup format");
       }
+      // Validate the complete backup before changing either store.
+      const importedJournal = backup.version === 2 ? parseJournal(backup.journal) : new Map();
       const before = tried.size;
+      let addedEntries = 0;
+      let conflicts = 0;
       backup.triedIds.forEach(function (id) { tried.add(id); });
+      importedJournal.forEach(function (record, id) {
+        if (!journal.has(id)) {
+          journal.set(id, record);
+          addedEntries++;
+        } else if (JSON.stringify(journal.get(id)) !== JSON.stringify(record)) {
+          conflicts++;
+        }
+      });
       save();
+      if (addedEntries) saveJournal();
       syncCheckboxes();
+      syncJournal();
       updateProgress();
       applyFilters();
       const added = tried.size - before;
       backupStatus.textContent = "Backup merged: " + added + " new checkmark" +
-        (added === 1 ? "" : "s") + " added. Existing progress kept." +
+        (added === 1 ? "" : "s") + " added; " + addedEntries + " journal entries added. Existing progress and notes kept." +
+        (conflicts ? " " + conflicts + " conflicting journal entries skipped." : "") +
         (storageNotice.hidden ? "" : " Changes may only last for this session.");
     } catch (error) {
-      backupStatus.textContent = "Could not read a valid version 1 progress backup. No changes were made.";
+      backupStatus.textContent = "Could not read a valid version 1 or 2 progress backup. No changes were made.";
     }
   }
 
@@ -183,7 +257,12 @@
     let visible = 0;
     rows.forEach(function (row) {
       const isTried = tried.has(row.dataset.flavorId);
-      const matches = normalized(row.dataset.search).includes(query) &&
+      const record = journal.get(row.dataset.flavorId);
+      const journalMatch = journalFilter.value === "all" ||
+        (journalFilter.value === "recorded" && !!record) ||
+        (journalFilter.value === "favorites" && record && record.buyAgain === "yes") ||
+        (journalFilter.value === "top-rated" && record && record.rating >= 4);
+      const matches = journalMatch && normalized(row.dataset.search).includes(query) &&
         (category.value === "all" || row.dataset.category === category.value) &&
         (country.value === "all" || row.dataset.country === country.value) &&
         (releaseYear.value === "all" || row.dataset.year === releaseYear.value) &&
@@ -200,7 +279,7 @@
     });
     resultsCount.textContent = visible + " of " + rows.length + " flavors";
     empty.hidden = visible !== 0;
-    resetFilters.hidden = query === "" && [category, country, releaseYear, availability, status].every(function (filter) {
+    resetFilters.hidden = query === "" && [category, country, releaseYear, availability, status, journalFilter].every(function (filter) {
       return filter.value === "all";
     }) && catalogView.value === "collection";
   }
@@ -214,10 +293,82 @@
     });
   }
 
+  function syncJournal() {
+    rows.forEach(function (row) {
+      const record = journal.get(row.dataset.flavorId);
+      const button = row.querySelector(".journal-edit");
+      const name = row.querySelector(".flavor-info strong").textContent;
+      const parts = [];
+      if (record) {
+        if (record.rating !== null) parts.push(record.rating + "/5 stars");
+        if (record.date) parts.push(record.date);
+        if (record.buyAgain) parts.push({yes: "Would buy again", no: "Would not buy again", unsure: "Maybe buy again"}[record.buyAgain]);
+        if (record.notes.trim()) parts.push("Notes saved");
+      }
+      button.textContent = record ? "Edit tasting notes" : "Add tasting notes";
+      button.setAttribute("aria-label", button.textContent + " for " + name);
+      row.querySelector(".journal-summary").textContent = parts.join(" · ");
+      row.querySelector(".journal-row").hidden = false;
+    });
+  }
+
+  function openJournal(row) {
+    editingRow = row;
+    const record = journal.get(row.dataset.flavorId);
+    journalTitle.textContent = "Tasting notes: " + row.querySelector(".flavor-info strong").textContent;
+    journalRating.value = record && record.rating !== null ? String(record.rating) : "";
+    journalDate.value = record ? record.date : "";
+    journalBuy.value = record ? record.buyAgain : "";
+    journalNotes.value = record ? record.notes : "";
+    journalError.hidden = true;
+    journalDelete.hidden = !record;
+    journalDialog.showModal();
+  }
+
+  function finishJournal() {
+    const row = editingRow;
+    journalDialog.close();
+    syncJournal();
+    applyFilters();
+    if (row && row.hidden) {
+      const next = Array.from(document.querySelectorAll("[data-flavor-id]")).find(function (entry) {
+        return !entry.hidden && entry.getBoundingClientRect().bottom > 0 && entry.getBoundingClientRect().top < window.innerHeight;
+      });
+      (next ? next.querySelector(".journal-edit") : journalFilter).focus({preventScroll: true});
+    }
+    editingRow = null;
+  }
+
+  journalForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!editingRow) return;
+    const id = editingRow.dataset.flavorId;
+    const record = {rating: journalRating.value === "" ? null : Number(journalRating.value),
+      date: journalDate.value, notes: journalNotes.value.trim(), buyAgain: journalBuy.value};
+    if (!validRecord(record)) {
+      journalError.textContent = "Enter at least one valid field, or use Delete entry to remove saved notes.";
+      journalError.hidden = false;
+      return;
+    }
+    journal.set(id, record);
+    saveJournal();
+    finishJournal();
+  });
+  document.querySelector("#journal-cancel").addEventListener("click", function () { journalDialog.close(); editingRow = null; });
+  journalDialog.addEventListener("cancel", function () { editingRow = null; });
+  journalDelete.addEventListener("click", function () {
+    if (!editingRow || !window.confirm("Delete this tasting journal entry? Your checkmark will stay unchanged.")) return;
+    journal.delete(editingRow.dataset.flavorId);
+    saveJournal();
+    finishJournal();
+  });
+
   setupDiscovery();
   restore();
   syncCheckboxes();
+  syncJournal();
   rows.forEach(function (row) {
+    row.querySelector(".journal-edit").addEventListener("click", function () { openJournal(row); });
     const checkbox = row.querySelector(".taste-checkbox");
     checkbox.addEventListener("change", function () {
       if (checkbox.checked) tried.add(row.dataset.flavorId);
@@ -249,19 +400,20 @@
   search.addEventListener("input", applyFilters);
   category.addEventListener("change", applyFilters);
   status.addEventListener("change", applyFilters);
+  journalFilter.addEventListener("change", applyFilters);
   country.addEventListener("change", applyFilters);
   releaseYear.addEventListener("change", applyFilters);
   availability.addEventListener("change", applyFilters);
   catalogView.addEventListener("change", updateView);
   resetFilters.addEventListener("click", function () {
     search.value = "";
-    [category, country, releaseYear, availability, status].forEach(function (filter) { filter.value = "all"; });
+    [category, country, releaseYear, availability, status, journalFilter].forEach(function (filter) { filter.value = "all"; });
     catalogView.value = "collection";
     updateView();
     search.focus();
   });
   resetProgress.addEventListener("click", function () {
-    if (!window.confirm("Clear all your tasting checkmarks on this browser? This cannot be undone.")) return;
+    if (!window.confirm("Clear all your tasting checkmarks on this browser? Your journal entries will be kept.")) return;
     tried.clear();
     save();
     syncCheckboxes();
