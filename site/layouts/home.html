@@ -88,18 +88,44 @@
             <option value="tried">Tasted</option>
           </select>
         </div>
+        <div class="filter-wrap">
+          <label for="country">Country</label>
+          <select id="country"><option value="all">All countries</option></select>
+        </div>
+        <div class="filter-wrap">
+          <label for="release-year">Release year</label>
+          <select id="release-year"><option value="all">All years</option></select>
+        </div>
+        <div class="filter-wrap">
+          <label for="availability">Availability</label>
+          <select id="availability">
+            <option value="all">All statuses</option>
+            <option value="available">Documented available</option>
+            <option value="discontinued">Documented discontinued</option>
+            <option value="unknown">Not verified</option>
+          </select>
+        </div>
+        <div class="filter-wrap">
+          <label for="catalog-view">Group by</label>
+          <select id="catalog-view">
+            <option value="collection">Collection</option>
+            <option value="year">Release history (newest first)</option>
+          </select>
+        </div>
+        <p class="filter-help">Release years refer to documented releases or rereleases, not current stock. Availability is shown only as recorded in the catalog.</p>
       </div>
       <div class="results-bar">
         <p id="results-count" aria-live="polite">{{ $total }} flavors</p>
         <button id="reset-filters" class="text-button" type="button" hidden>Clear filters</button>
       </div>
 
-      <div id="empty" class="empty-state" hidden>
+      <div id="empty" class="empty-state" role="status" hidden>
         <span aria-hidden="true">🍪</span>
         <h3>No matching flavors</h3>
         <p>Try a different search or clear the filters.</p>
       </div>
 
+      <div id="category-view">
       {{ range $category := $catalog.categories }}
       {{ $entries := where $catalog.flavors "category" $category.id }}
       <section class="collection" data-category="{{ $category.id }}" aria-labelledby="category-{{ $category.id }}">
@@ -109,13 +135,14 @@
         </div>
         <ul class="flavor-list">
           {{ range $flavor := $entries }}
-          <li class="flavor" data-flavor-id="{{ .id }}" data-category="{{ .category }}" data-search="{{ .name }} {{ .market | default "Unknown market" }}">
+          <li class="flavor" data-flavor-id="{{ .id }}" data-category="{{ .category }}" data-country="{{ .country | default "unknown" }}" data-year="{{ .release_year | default "unknown" }}" data-availability="{{ .status }}" data-search="{{ .name }} {{ .market | default "Unknown market" }}">
             <div class="flavor-content">
               <label class="flavor-label" for="flavor-{{ .id }}">
                 <input type="checkbox" id="flavor-{{ .id }}" class="taste-checkbox" data-id="{{ .id }}" disabled>
                 <span class="flavor-info">
                   <strong>{{ .name }}</strong>
                   <span class="metadata">{{ .market | default "Unknown market" }} <span aria-hidden="true">·</span> {{ .release_year | default "Year unknown" }}</span>
+                  <span class="availability-label" data-status="{{ .status }}">{{ if eq .status "available" }}Documented available{{ else if eq .status "discontinued" }}Documented discontinued{{ else }}Availability not verified{{ end }}</span>
                 </span>
               </label>
               {{ if .references }}
@@ -126,7 +153,11 @@
                 </ul>
               </details>
               {{ else }}
-              <span class="source-note">Category sources</span>
+              <details class="sources">
+                <summary>Category sources</summary>
+                <p>General references, not individual verification of this flavor.</p>
+                <ul>{{ range $category.references }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>
+              </details>
               {{ end }}
             </div>
           </li>
@@ -140,6 +171,8 @@
         </details>
       </section>
       {{ end }}
+      </div>
+      <div id="history-view" hidden></div>
       <div class="bottom-actions">
         <p>Progress is stored in this browser on this device, not in the public catalog.</p>
         <button class="text-button danger" type="button" id="reset-progress" hidden>Reset tasting progress</button>
