@@ -66,6 +66,8 @@ Keep a private tasting journal for each flavor: give it a thumbs up or thumbs do
 
 Choose **System**, **Light**, or **Dark** in the header to personalize the tracker, and use **Print full checklist** for an ink-friendly, categorized paper checklist or PDF with your current checkmarks. Printing includes the full catalog regardless of filters and excludes private tasting notes.
 
+Open **Collector achievements** to unlock Cookie Rookie (5), Explorer (15), Collector (25), Master (50), Legend (100), and Global Collector (5 individually sourced catalog markets). Achievements are calculated from your local checkmarks; optionally copy an unlocked badge as GitHub Markdown. No journal entries or location data are shared.
+
 Use **Share my progress** to preview and share your aggregate tasted count, percentage and tracker link, copy text, or download a cartoon-style PNG card. Your notes, ratings and individual checkmarks are never included in the shared result.
 
 See the [website development and deployment guide](docs/site.md) for local builds and Pages setup. The website uses the canonical catalog directly; progress stays in your browser. Use **Export progress** to download a private JSON backup of checkmarks and journal entries and **Import progress** to merge it on another browser or device without overwriting existing entries. Version 1 checkmark-only backups still import. No account or upload is required.
