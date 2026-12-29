@@ -39,7 +39,10 @@ Optionally configure `oreo-flavors.cafecitosoftware.com` in Pages settings after
 
 - Checkboxes are stored locally in the browser using stable flavor IDs, not sent to GitHub or a backend.
 - The tracker counts only the currently published catalog, and retains previously stored IDs if the catalog changes.
-- Search, collection and tasting filters run in the browser. Reset progress requires confirmation.
+- Case-insensitive search, collection, country, release year, documented availability, and tasting status filters combine in the browser. Country/year options come from the canonical catalog; a non-country market or unknown country remains explicitly unknown.
+- Group by **Release history** to browse documented release and rerelease years newest first, followed by unknown years. Grouping moves existing rows (no duplicate checkboxes or progress records). **Clear filters** restores the collection view and all results without changing tasting progress.
+- Availability is independent of release year: `available` and `discontinued` reflect documented status only, while `unknown` means not verified. Neither a historical release nor a product listing alone confirms current availability.
+- Tasting-status changes preserve nearby list position and keyboard focus when a flavor disappears from a filtered view. Reset progress requires confirmation.
 - If local storage is unavailable, a notice explains that progress is session-only.
 - The entire catalog remains readable with JavaScript disabled.
 - **Export progress** downloads a local JSON backup containing only a format identifier, version and checked stable IDs. **Import progress** merges the backup into existing progress without removing checkmarks. Invalid or oversized (over 1 MB) files are rejected. IDs not in the current catalog are kept but do not count toward completion until they appear in a future release.
