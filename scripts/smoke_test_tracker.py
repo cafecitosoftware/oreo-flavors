@@ -57,6 +57,7 @@ def smoke(browser, url, catalog, width, height):
         page.locator("#category").select_option(category)
         assert page.locator("[data-flavor-id]:visible").count() == sum(f["category"] == category for f in entries)
         page.locator("#reset-filters").click()
+        discovery_smoke(page, entries)
         page.locator("#tasting-filter").select_option("tried")
         assert page.locator("[data-flavor-id]:visible").count() == 1
         page.once("dialog", lambda dialog: dialog.dismiss())
@@ -65,11 +66,116 @@ def smoke(browser, url, catalog, width, height):
         page.once("dialog", lambda dialog: dialog.accept())
         page.locator("#reset-progress").click()
         assert page.locator("#tried-count").inner_text() == "0"
+        scroll_smoke(page, entries)
         assert not errors, errors
         assert not failures, failures
-        print(f"{width}px: verified catalog, layout, image, filters, persisted progress and confirmed reset.")
+        print(f"{width}px: verified discovery filters, release history, stable scroll/focus, persistence and reset.")
     finally:
         ctx.close()
+
+
+def visible_ids(page):
+    return page.locator("[data-flavor-id]:visible").evaluate_all(
+        "(rows) => rows.map(row => row.dataset.flavorId)"
+    )
+
+
+def discovery_smoke(page, entries):
+    by_id = {f["id"]: f for f in entries}
+    sample = next(f for f in entries if f["country"] and f["release_year"])
+    page.locator("#search").fill(sample["name"].upper())
+    assert sample["id"] in visible_ids(page)
+    page.locator("#reset-filters").click()
+    page.locator("#country").select_option(sample["country"])
+    page.locator("#release-year").select_option(str(sample["release_year"]))
+    page.locator("#category").select_option(sample["category"])
+    page.locator("#availability").select_option(sample["status"])
+    expected = {f["id"] for f in entries if f["country"] == sample["country"]
+                and f["release_year"] == sample["release_year"]
+                and f["category"] == sample["category"] and f["status"] == sample["status"]}
+    assert set(visible_ids(page)) == expected
+    page.locator("#reset-filters").click()
+    for availability in ["available", "discontinued", "unknown"]:
+        page.locator("#availability").select_option(availability)
+        expected = {f["id"] for f in entries if f["status"] == availability}
+        assert set(visible_ids(page)) == expected
+        assert page.locator("#empty").is_visible() == (not expected)
+        page.locator("#reset-filters").click()
+    # Exercise both non-unknown statuses even while the real catalog has none.
+    fixture = page.locator("[data-flavor-id]").first
+    original = fixture.get_attribute("data-availability")
+    for availability in ["available", "discontinued"]:
+        fixture.evaluate("(row, state) => row.dataset.availability = state", availability)
+        page.locator("#availability").select_option(availability)
+        assert fixture.is_visible()
+        page.locator("#reset-filters").click()
+    fixture.evaluate("(row, state) => row.dataset.availability = state", original)
+
+    page.locator("#catalog-view").select_option("year")
+    years = page.locator("[data-history-year]:visible").evaluate_all(
+        "(groups) => groups.map(group => group.dataset.historyYear)"
+    )
+    expected_years = sorted({str(f["release_year"]) for f in entries if f["release_year"]}, key=int, reverse=True)
+    if any(f["release_year"] is None for f in entries):
+        expected_years.append("unknown")
+    assert years == expected_years
+    ids = visible_ids(page)
+    assert len(ids) == len(entries) and len(set(ids)) == len(entries)
+    for year in years:
+        group = page.locator(f'[data-history-year="{year}"]')
+        actual = group.locator("[data-flavor-id]").evaluate_all("(rows) => rows.map(row => row.dataset.flavorId)")
+        assert all(str(by_id[id]["release_year"] or "unknown") == year for id in actual)
+    if "unknown" in years:
+        page.locator("#release-year").select_option("unknown")
+        assert all(by_id[id]["release_year"] is None for id in visible_ids(page))
+    page.locator("#reset-filters").click()
+    assert page.locator("#catalog-view").input_value() == "collection"
+    assert visible_ids(page) == [f["id"] for f in entries]
+    assert page.locator("#tried-count").inner_text() == "1"
+
+
+def scroll_smoke(page, entries):
+    # Save nearby row position and verify keyboard focus stays in the list
+    # when an item is removed from either tasting filter.
+    page.locator("#reset-filters").click()
+    page.locator("#catalog-view").select_option("year")
+    page.locator("#tasting-filter").select_option("untried")
+    in_view = page.locator("[data-flavor-id]:visible")
+    target = in_view.nth(24)
+    target.scroll_into_view_if_needed()
+    target.locator(".taste-checkbox").focus()
+    anchor = in_view.nth(25)
+    anchor_id = anchor.get_attribute("data-flavor-id")
+    anchor = page.locator(f'[data-flavor-id="{anchor_id}"]')
+    before = anchor.evaluate("(e) => e.getBoundingClientRect().top")
+    page.keyboard.press("Space")
+    assert page.evaluate("window.scrollY") > 500
+    assert abs(anchor.evaluate("(e) => e.getBoundingClientRect().top") - before) < 8
+    assert anchor.locator(".taste-checkbox").evaluate("(e) => e === document.activeElement")
+    page.keyboard.press("Space")
+    assert page.evaluate("window.scrollY") > 500
+    assert page.locator("#tried-count").inner_text() == "2"
+    assert page.locator("#catalog-view").input_value() == "year"
+    assert page.locator("#tasting-filter").input_value() == "untried"
+
+    # Enough tasted rows to make the list scrollable; seed stable IDs.
+    page.evaluate("(ids) => localStorage.setItem('oreo-flavor-tasting:tried:v1', JSON.stringify(ids))",
+                  [f["id"] for f in entries[:min(40, len(entries))]])
+    page.reload()
+    page.locator("#tasting-filter").select_option("tried")
+    rows = page.locator("[data-flavor-id]:visible")
+    target = rows.nth(24)
+    target.scroll_into_view_if_needed()
+    target.locator(".taste-checkbox").focus()
+    anchor_id = rows.nth(25).get_attribute("data-flavor-id")
+    anchor = page.locator(f'[data-flavor-id="{anchor_id}"]')
+    before = anchor.evaluate("(e) => e.getBoundingClientRect().top")
+    page.keyboard.press("Space")
+    assert page.evaluate("window.scrollY") > 500
+    assert abs(anchor.evaluate("(e) => e.getBoundingClientRect().top") - before) < 8
+    assert anchor.locator(".taste-checkbox").evaluate("(e) => e === document.activeElement")
+    assert page.locator("#tasting-filter").input_value() == "tried"
+    assert page.locator("#tried-count").inner_text() == str(min(40, len(entries)) - 1)
 
 
 def backup_smoke(browser, url, catalog):
