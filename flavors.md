@@ -220,11 +220,15 @@ Additional regional releases are welcome. Source: [Chicago Sun-Times (China laun
 - [ ] Double Stuf Mint — Australia
   Source: [source](https://www.oreo.com.au/popular-cookies/oreo-double-stuff-mint-136g)
 - [ ] Hot Chicken Wing — China — 2018
+  Source: [Chicago Sun-Times: China launches Hot Chicken Wing and Wasabi (2018)](https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi)
+  Source: [Bakery & Snacks: Mondelēz China flavor launches (2018)](https://www.bakeryandsnacks.com/Article/2018/09/07/Mondelez-China-launches-hot-chicken-and-wasabi-flavored-Oreos/)
 - [ ] Strawberry Creme — Indonesia
   Source: [source](https://www.snack-central.com/id-en/brands/oreo/)
 - [ ] Uji Matcha — Japan — 2016
   Source: [source](https://soranews24.com/2016/03/28/we-try-the-new-full-sized-matcha-oreo-cookies-from-japan/)
 - [ ] Wasabi — China — 2018
+  Source: [Chicago Sun-Times: China launches Hot Chicken Wing and Wasabi (2018)](https://chicago.suntimes.com/2018/8/29/18338611/new-oreo-flavors-hot-chicken-wing-and-wasabi)
+  Source: [Bakery & Snacks: Mondelēz China flavor launches (2018)](https://www.bakeryandsnacks.com/Article/2018/09/07/Mondelez-China-launches-hot-chicken-and-wasabi-flavored-Oreos/)
 
 ---
 
