@@ -52,6 +52,10 @@ The [canonical JSON catalog](data/flavors.json) is the single source of truth. T
 
 Download a file using its GitHub **Raw** or download button. See the [data dictionary](docs/data-dictionary.md) and [JSON schema](data/flavors.schema.json) for stable IDs, documented release years, unknown values, and source attribution. The public catalog never includes personal tasting progress.
 
+## 📦 Kaggle dataset distribution
+
+The [Kaggle publishing guide](docs/kaggle.md) documents the versioned CSV/JSON package, source attribution, existing MIT terms and release workflow. GitHub remains the canonical catalog; private tasting records and images are not distributed.
+
 ## 🌐 Web tasting tracker
 
 A mobile-friendly Hugo tracker is included in this repository. Browse and search the catalog by collection, country, documented release year, availability or tasting status; switch to release history to explore newest documented releases first; check off flavors and track your personal progress in your browser without a GitHub account. When GitHub Pages is enabled, the site is published at [the tracker URL](https://cafecitosoftware.github.io/oreo-flavors/).
