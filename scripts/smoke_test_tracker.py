@@ -67,6 +67,7 @@ def smoke(browser, url, catalog, width, height):
         page.locator("#reset-progress").click()
         assert page.locator("#tried-count").inner_text() == "0"
         scroll_smoke(page, entries)
+        journal_smoke(page, entries, width)
         assert not errors, errors
         assert not failures, failures
         print(f"{width}px: verified discovery filters, release history, stable scroll/focus, persistence and reset.")
@@ -178,6 +179,66 @@ def scroll_smoke(page, entries):
     assert page.locator("#tried-count").inner_text() == str(min(40, len(entries)) - 1)
 
 
+def journal_smoke(page, entries, width):
+    first = entries[0]["id"]
+    row = page.locator(f'[data-flavor-id="{first}"]')
+    page.locator("#reset-filters").click()
+    row.locator(".journal-edit").click()
+    dialog = page.locator("#journal-dialog")
+    assert dialog.is_visible()
+    assert page.evaluate("document.querySelector('#journal-dialog').getBoundingClientRect().width <= window.innerWidth")
+    page.locator("#journal-save").click()
+    assert page.locator("#journal-error").is_visible(), "An empty entry is not saved"
+    page.locator("#journal-rating").select_option("5")
+    page.locator("#journal-date").fill("2026-12-01")
+    page.locator("#journal-buy").select_option("yes")
+    page.locator("#journal-notes").fill("Loved the creme! <b>Plain text</b>")
+    page.locator("#journal-save").click()
+    assert not dialog.is_visible()
+    assert "5/5 stars" in row.locator(".journal-summary").inner_text()
+    assert "Would buy again" in row.locator(".journal-summary").inner_text()
+    page.reload()
+    row.locator(".journal-edit").click()
+    assert page.locator("#journal-rating").input_value() == "5"
+    assert page.locator("#journal-date").input_value() == "2026-12-01"
+    assert page.locator("#journal-buy").input_value() == "yes"
+    assert page.locator("#journal-notes").input_value() == "Loved the creme! <b>Plain text</b>"
+    page.locator("#journal-notes").fill("Unsaved edit")
+    page.locator("#journal-cancel").click()
+    row.locator(".journal-edit").click()
+    assert "Plain text" in page.locator("#journal-notes").input_value()
+    page.locator("#journal-rating").select_option("4")
+    page.locator("#journal-notes").fill("Updated review")
+    page.locator("#journal-save").click()
+    page.locator("#journal-filter").select_option("favorites")
+    assert visible_ids(page) == [first]
+    page.locator("#catalog-view").select_option("year")
+    assert visible_ids(page) == [first]
+    page.locator("#journal-filter").select_option("top-rated")
+    assert visible_ids(page) == [first]
+    page.locator("#reset-filters").click()
+    assert len(visible_ids(page)) == len(entries)
+    # Checkmark reset remains independent from private notes.
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#reset-progress").click()
+    page.reload()
+    assert page.locator("#tried-count").inner_text() == "0"
+    assert "4/5 stars" in row.locator(".journal-summary").inner_text()
+    row.locator(".journal-edit").click()
+    assert page.locator("#journal-notes").input_value() == "Updated review"
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    page.locator("#journal-delete").click()
+    assert dialog.is_visible()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#journal-delete").click()
+    assert not dialog.is_visible()
+    page.reload()
+    assert row.locator(".journal-edit").inner_text() == "Add tasting notes"
+    page.locator("#journal-filter").select_option("recorded")
+    assert page.locator("#empty").is_visible()
+    print(f"{width}px: journal creation, editing, cancellation, filtering, reset independence and deletion passed.")
+
+
 def backup_smoke(browser, url, catalog):
     entries = catalog["flavors"]
     first, second = entries[0]["id"], entries[1]["id"]
@@ -200,33 +261,52 @@ def backup_smoke(browser, url, catalog):
         page.goto(url)
         checkmark(page, first).check()
         assert page.locator("#percent").inner_text() == f"{int(100 / len(entries) + 0.5)}%"
+        page.locator(f'[data-flavor-id="{first}"] .journal-edit').click()
+        page.locator("#journal-rating").select_option("5")
+        page.locator("#journal-notes").fill("Exported review")
+        page.locator("#journal-save").click()
         with page.expect_download() as download_info:
             page.locator("#export-progress").click()
         download = download_info.value
         assert download.suggested_filename == "oreo-tasting-progress.json"
         backup = json.loads(download.path().read_text(encoding="utf-8"))
-        assert backup == {"format": "oreo-flavor-tasting", "version": 1, "triedIds": [first]}
+        assert backup == {"format": "oreo-flavor-tasting", "version": 2, "triedIds": [first],
+                          "journal": {first: {"rating": 5, "date": "", "notes": "Exported review", "buyAgain": ""}}}
 
     with browser.new_context() as context:
         page = context.new_page()
         page.goto(url)
         checkmark(page, second).check()
         backup["triedIds"].extend([first, future])
+        backup["journal"][future] = {"rating": None, "date": "", "notes": "Future entry", "buyAgain": "no"}
         upload(page, json.dumps(backup).encode())
         assert "2 new checkmarks" in page.locator("#backup-status").inner_text()
         assert checkmark(page, first).is_checked() and checkmark(page, second).is_checked()
         assert page.locator("#tried-count").inner_text() == "2"
         upload(page, json.dumps(backup).encode())
         assert "0 new checkmarks" in page.locator("#backup-status").inner_text()
+        page.locator(f'[data-flavor-id="{first}"] .journal-edit').click()
+        assert page.locator("#journal-notes").input_value() == "Exported review"
+        page.locator("#journal-notes").fill("Local edit")
+        page.locator("#journal-save").click()
+        upload(page, json.dumps(backup).encode())
+        assert "1 conflicting journal entries skipped" in page.locator("#backup-status").inner_text()
+        # Old backups remain valid and cannot alter the journal.
+        upload(page, json.dumps({"format": "oreo-flavor-tasting", "version": 1, "triedIds": [first]}).encode())
+        assert "Existing progress and notes kept" in page.locator("#backup-status").inner_text()
+        invalid_record = {"format": "oreo-flavor-tasting", "version": 2, "triedIds": ["oreo-must-not-import"], "journal":
+                          {first: {"rating": 6, "date": "2026-02-30", "notes": "invalid", "buyAgain": ""}}}
         for invalid in [b"not json", b'{"format":"oreo-flavor-tasting","version":2,"triedIds":[]}',
                         b'{"format":"oreo-flavor-tasting","version":1,"triedIds":["not an id"]}',
-                        b"x" * (1024 * 1024 + 1)]:
+                        json.dumps(invalid_record).encode(), b"x" * (1024 * 1024 + 1)]:
             upload(page, invalid)
             assert "No changes were made" in page.locator("#backup-status").inner_text()
             assert page.locator("#tried-count").inner_text() == "2"
         page.reload()
         assert checkmark(page, first).is_checked() and checkmark(page, second).is_checked()
         assert set(page.evaluate("(key) => JSON.parse(localStorage.getItem(key))", storage_key)) == {first, second, future}
+        journal = page.evaluate("JSON.parse(localStorage.getItem('oreo-flavor-tasting:journal:v1'))")
+        assert journal[first]["notes"] == "Local edit" and journal[future]["notes"] == "Future entry"
         page.once("dialog", lambda dialog: dialog.accept())
         page.locator("#reset-progress").click()
         page.reload()
@@ -286,6 +366,7 @@ def main():
                     assert page.locator("[data-flavor-id]:visible").count() == len(catalog["flavors"])
                     assert page.locator("noscript p").is_visible()
                     assert page.locator(".taste-checkbox").first.is_disabled()
+                    assert not page.locator(".journal-edit").first.is_visible()
                     context.close()
                     print("No JavaScript: full read-only catalog remains visible.")
                     context = browser.new_context()
@@ -295,6 +376,11 @@ def main():
                     assert page.locator("#storage-notice").is_visible()
                     page.locator(".taste-checkbox").first.check()
                     assert page.locator("#tried-count").inner_text() == "1"
+                    page.locator(".journal-edit").first.click()
+                    page.locator("#journal-notes").fill("Session-only notes")
+                    page.locator("#journal-save").click()
+                    assert "Notes saved" in page.locator(".journal-summary").first.inner_text()
+                    assert page.locator("#storage-notice").is_visible()
                     context.close()
                     print("Blocked storage: clear notice and session-only progress.")
                 finally:
