@@ -64,6 +64,8 @@ Release history includes rereleases and clearly marks unknown years. Availabilit
 
 Keep a private tasting journal for each flavor: give it a thumbs up or thumbs down, record a tasting date, write notes, and mark whether you would buy it again. Filter your collection by journal entries, favorites, thumbs-up ratings, or thumbs-down ratings. Notes stay in your browser, separate from checkmarks and the public dataset.
 
+External evidence, GitHub, and Kaggle links open in a separate browser tab so your tasting checklist, filters and browsing position stay intact. Internal navigation stays in the current tab.
+
 Choose **System**, **Light**, or **Dark** in the header to personalize the tracker, and use **Print full checklist** for an ink-friendly, categorized paper checklist or PDF with your current checkmarks. Printing includes the full catalog regardless of filters and excludes private tasting notes.
 
 Open **Collector achievements** to unlock Cookie Rookie (5), Explorer (15), Collector (25), Master (50), Legend (100), and Global Collector (5 individually sourced catalog markets). Achievements are calculated from your local checkmarks; optionally copy an unlocked badge as GitHub Markdown. No journal entries or location data are shared.
