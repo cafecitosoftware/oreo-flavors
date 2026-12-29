@@ -240,22 +240,22 @@ def journal_smoke(page, entries, width):
     print(f"{width}px: journal creation, editing, cancellation, filtering, reset independence and deletion passed.")
 
 
+def upload(page, payload):
+    page.locator("#progress-file").set_input_files({
+        "name": "progress.json",
+        "mimeType": "application/json",
+        "buffer": payload,
+    })
+    page.wait_for_function("!document.querySelector('#import-progress').disabled")
+
+def checkmark(page, flavor_id):
+    return page.locator(f'[data-flavor-id="{flavor_id}"] .taste-checkbox')
+
 def backup_smoke(browser, url, catalog):
     entries = catalog["flavors"]
     first, second = entries[0]["id"], entries[1]["id"]
     future = "oreo-future-backup-test"
     storage_key = "oreo-flavor-tasting:tried:v1"
-
-    def upload(page, payload):
-        page.locator("#progress-file").set_input_files({
-            "name": "progress.json",
-            "mimeType": "application/json",
-            "buffer": payload,
-        })
-        page.wait_for_function("!document.querySelector('#import-progress').disabled")
-
-    def checkmark(page, flavor_id):
-        return page.locator(f'[data-flavor-id="{flavor_id}"] .taste-checkbox')
 
     with browser.new_context(accept_downloads=True) as context:
         page = context.new_page()
